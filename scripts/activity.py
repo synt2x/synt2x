@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Generate the activity card for the GitHub profile.
 
-Standard library only. Reads the user's owned repositories (including private
-ones when the token allows it), counts commits authored by the user on default
-branches, and renders assets/activity.svg.
+Standard library only. Reads the user's public repositories, counts commits
+authored by the user on default branches, and renders assets/activity.svg.
+Private repositories are intentionally ignored; once a repository is made
+public, its commits show up on the next run.
 """
 
 from __future__ import annotations
@@ -34,24 +35,39 @@ def log(message: str) -> None:
 
 
 def request_json(url: str, token: str):
-    request = urllib.request.Request(
-        url,
-        headers={
+    def get(auth: str):
+        headers = {
             "Accept": "application/vnd.github+json",
-            "Authorization": f"Bearer {token}",
             "User-Agent": USER_AGENT,
             "X-GitHub-Api-Version": "2022-11-28",
-        },
-    )
-    with urllib.request.urlopen(request, timeout=30) as response:
-        return json.load(response)
+        }
+        if auth:
+            headers["Authorization"] = f"Bearer {auth}"
+        request = urllib.request.Request(url, headers=headers)
+        with urllib.request.urlopen(request, timeout=30) as response:
+            return json.load(response)
+
+    if not token:
+        return get("")
+    try:
+        return get(token)
+    except urllib.error.HTTPError as error:
+        if error.code not in (401, 403):
+            raise
+        # Installation tokens and missing scopes must not break public reads.
+        return get("")
 
 
-def fetch_repos(api_root: str, token: str) -> list[dict]:
+def fetch_repos(api_root: str, token: str, username: str) -> list[dict]:
     repos: list[dict] = []
     page = 1
     while True:
-        url = f"{api_root}/user/repos?affiliation=owner&per_page=100&page={page}"
+        # /users/{username}/repos only exposes public repositories, even when
+        # the request is authenticated as the owner.
+        url = (
+            f"{api_root}/users/{urllib.parse.quote(username)}/repos"
+            f"?type=owner&per_page=100&page={page}"
+        )
         batch = request_json(url, token)
         if not isinstance(batch, list) or not batch:
             break
@@ -159,8 +175,7 @@ def metrics(days: Counter, repos: list[dict], today: date) -> dict:
         "active_days": active_days,
         "current_streak": current_streak,
         "longest_streak": longest_streak,
-        "public_repos": sum(1 for repo in repos if not repo.get("private")),
-        "total_repos": len(repos),
+        "public_repos": len(repos),
     }
 
 
@@ -326,34 +341,22 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--username", default="synt2x")
     parser.add_argument("--out", default="assets/activity.svg")
-    parser.add_argument("--token", default=os.environ.get("STATS_TOKEN") or os.environ.get("GH_TOKEN") or "")
+    parser.add_argument("--token", default=os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or "")
     parser.add_argument("--today", help="Override today's date (YYYY-MM-DD), handy for testing.")
     args = parser.parse_args()
 
-    in_actions = os.environ.get("GITHUB_ACTIONS") == "true"
     token = args.token.strip()
-    if not token:
-        if in_actions:
-            log(
-                "::warning title=Activity card skipped::Set the repository secret "
-                "STATS_TOKEN (read-only access to all repositories) so the workflow can "
-                "read private repositories and update assets/activity.svg."
-            )
-            return 0
-        log("error: no token. Pass --token or set STATS_TOKEN / GH_TOKEN.")
-        return 2
-
     api_root = API_ROOT.rstrip("/")
     try:
-        viewer = request_json(f"{api_root}/user", token)
+        profile = request_json(f"{api_root}/users/{urllib.parse.quote(args.username)}", token)
     except urllib.error.HTTPError as error:
-        log(f"error: GitHub API rejected the token: HTTP {error.code} {error.reason}")
+        log(f"error: cannot read GitHub profile {args.username!r}: HTTP {error.code} {error.reason}")
         return 1
-    if viewer.get("login", "").lower() != args.username.lower():
-        log(f"error: token belongs to {viewer.get('login')!r}, expected {args.username!r}")
+    if not profile.get("login"):
+        log(f"error: GitHub user {args.username!r} not found")
         return 1
 
-    repos = fetch_repos(api_root, token)
+    repos = fetch_repos(api_root, token, args.username)
     days = fetch_commit_days(api_root, token, args.username, repos)
     today = date.fromisoformat(args.today) if args.today else datetime.now(TZ).date()
     stats = metrics(days, repos, today)
@@ -366,7 +369,7 @@ def main() -> int:
         f"activity: {stats['total_commits']} commits, {stats['stars']} stars, "
         f"{stats['active_days']} active days, longest {stats['longest_streak']}d, "
         f"current {stats['current_streak']}d, {stats['public_repos']} public repos "
-        f"({stats['total_repos']} total) -> {output}"
+        f"-> {output}"
     )
     return 0
 

@@ -6,7 +6,8 @@ on:
     paths-ignore:
       - assets/activity.svg
   schedule:
-    - cron: "23 */6 * * *"
+    # Public stats only; poll often so newly public repositories show up quickly.
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -30,8 +31,8 @@ jobs:
 
       - name: Update activity card
         env:
-          STATS_TOKEN: ${{ secrets.STATS_TOKEN }}
-        run: python scripts/activity.py --token "$STATS_TOKEN"
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/activity.py
 
       - name: Commit changes
         run: |
