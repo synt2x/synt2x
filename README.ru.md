@@ -17,7 +17,7 @@
 - **Rust** — производительные инструменты с надёжными гарантиями.
 - **Python** — маленькие CLI: только стандартная библиотека, один файл, удобно для пайпов.
 - **TypeScript, HTML и CSS** — интерфейсы и веб-прототипы.
-- **Android × AI-агенты** — скиллы для Kotlin + Jetpack Compose под OpenCode и Claude Code.
+- **Android × AI-агенты** — скиллы для Kotlin + Jetpack Compose под Claude Code.
 
 ## { Стек }
 
@@ -30,7 +30,6 @@
   <img src="https://img.shields.io/badge/CSS-1572B6?style=for-the-badge&logo=css&logoColor=white" alt="CSS" />
   <img src="https://img.shields.io/badge/Shell-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white" alt="Shell" />
   <img src="https://img.shields.io/badge/C-A8B9CC?style=for-the-badge&logo=c&logoColor=white" alt="C" />
-  <img src="https://img.shields.io/badge/OpenCode-111820?style=for-the-badge&logo=opencode&logoColor=3DDC84" alt="OpenCode" />
 </p>
 
 ## { Маленькие CLI }

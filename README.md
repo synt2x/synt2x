@@ -17,7 +17,7 @@ I'm **Yaroslav** (`synt2x`) — I build small, sharp tools and things that visib
 - **Rust** — performance-minded tools with strong guarantees.
 - **Python** — tiny CLIs, standard library only, one file, pipe-friendly.
 - **TypeScript, HTML & CSS** — interfaces and web prototypes.
-- **Android × AI agents** — Kotlin + Jetpack Compose skills for OpenCode and Claude Code.
+- **Android × AI agents** — Kotlin + Jetpack Compose skills for Claude Code.
 
 ## { Stack }
 
@@ -30,7 +30,6 @@ I'm **Yaroslav** (`synt2x`) — I build small, sharp tools and things that visib
   <img src="https://img.shields.io/badge/CSS-1572B6?style=for-the-badge&logo=css&logoColor=white" alt="CSS" />
   <img src="https://img.shields.io/badge/Shell-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white" alt="Shell" />
   <img src="https://img.shields.io/badge/C-A8B9CC?style=for-the-badge&logo=c&logoColor=white" alt="C" />
-  <img src="https://img.shields.io/badge/OpenCode-111820?style=for-the-badge&logo=opencode&logoColor=3DDC84" alt="OpenCode" />
 </p>
 
 ## { Tiny CLIs }
