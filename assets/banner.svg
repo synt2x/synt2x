@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" fill="none" role="img" aria-labelledby="bannerTitle bannerDesc">
   <title id="bannerTitle">synt2x — rust · python · html · android agent skills</title>
-  <desc id="bannerDesc">A dark terminal window. The command whoami prints the name synt2x. The command cat focus.txt prints: rust, python, html, android agent skills. On the right, a phone outline shows a terminal prompt and the status running in emulator.</desc>
+  <desc id="bannerDesc">A dark terminal window. The command whoami prints the name synt2x. The command cat focus.txt prints: rust, python, html, android agent skills. On the right, large curly braces glow: an orange opening brace and a mint closing brace.</desc>
 
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="320" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#0B1118"/>
+      <stop offset="0" stop-color="#15110E"/>
       <stop offset="0.55" stop-color="#0D1117"/>
       <stop offset="1" stop-color="#0F1B17"/>
     </linearGradient>
@@ -12,19 +12,34 @@
       <stop offset="0" stop-color="#F0F6FC"/>
       <stop offset="1" stop-color="#3DDC84"/>
     </linearGradient>
-    <radialGradient id="glowGreen" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1034 160) rotate(90) scale(230 220)">
-      <stop offset="0" stop-color="#3DDC84" stop-opacity="0.22"/>
+    <linearGradient id="braceL" x1="948" y1="100" x2="1034" y2="236" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FDBA74"/>
+      <stop offset="1" stop-color="#FF7A45"/>
+    </linearGradient>
+    <linearGradient id="braceR" x1="1034" y1="100" x2="1120" y2="236" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#86EFAC"/>
+      <stop offset="1" stop-color="#3DDC84"/>
+    </linearGradient>
+    <radialGradient id="glowWarm" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(220 300) rotate(90) scale(340 250)">
+      <stop offset="0" stop-color="#FF8A4C" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#FF8A4C" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowMint" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1034 160) rotate(90) scale(300 260)">
+      <stop offset="0" stop-color="#3DDC84" stop-opacity="0.24"/>
       <stop offset="1" stop-color="#3DDC84" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="glowCyan" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(120 320) rotate(-40) scale(300 240)">
-      <stop offset="0" stop-color="#58A6FF" stop-opacity="0.14"/>
-      <stop offset="1" stop-color="#58A6FF" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M40 0H0V40" stroke="#1F2A37" stroke-width="1" stroke-opacity="0.6"/>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="14" cy="14" r="1.3" fill="#1F2A37"/>
     </pattern>
     <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="12"/>
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="textGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
     </filter>
     <clipPath id="frame">
       <rect width="1200" height="320" rx="20"/>
@@ -43,9 +58,9 @@
   <!-- backdrop -->
   <g clip-path="url(#frame)">
     <rect width="1200" height="320" fill="url(#bg)"/>
-    <rect width="1200" height="320" fill="url(#grid)"/>
-    <rect width="1200" height="320" fill="url(#glowGreen)"/>
-    <rect width="1200" height="320" fill="url(#glowCyan)"/>
+    <rect width="1200" height="320" fill="url(#dots)" opacity="0.6"/>
+    <rect width="1200" height="320" fill="url(#glowWarm)"/>
+    <rect width="1200" height="320" fill="url(#glowMint)"/>
   </g>
   <rect x="0.5" y="0.5" width="1199" height="319" rx="19.5" stroke="#263241"/>
 
@@ -61,19 +76,14 @@
   <!-- whoami -->
   <text x="84" y="114" class="mono cmd"><tspan class="prompt">$</tspan> whoami</text>
   <text x="84" y="176" class="mono" font-size="64" font-weight="800" fill="url(#nameFill)" letter-spacing="-1">synt2x</text>
-  <rect class="cursor" x="326" y="129" width="22" height="50" rx="2" fill="#3DDC84"/>
+  <rect class="cursor" x="326" y="129" width="22" height="50" rx="2" fill="#FF8A4C"/>
 
   <!-- focus -->
   <text x="84" y="218" class="mono cmd"><tspan class="prompt">$</tspan> cat focus.txt</text>
   <text x="84" y="256" class="mono" font-size="23" font-weight="500"><tspan fill="#FF8A4C">rust</tspan><tspan class="muted"> · </tspan><tspan fill="#7DD3FC">python</tspan><tspan class="muted"> · </tspan><tspan fill="#E34F26">html</tspan><tspan class="muted"> · </tspan><tspan fill="#3DDC84">android agent skills</tspan></text>
 
-  <!-- phone: running in emulator -->
-  <circle cx="1034" cy="164" r="92" fill="#3DDC84" opacity="0.16" filter="url(#soft)"/>
-  <rect x="976" y="86" width="116" height="178" rx="20" fill="#0B121B" stroke="#3DDC84" stroke-opacity="0.6" stroke-width="2"/>
-  <rect x="1014" y="96" width="40" height="5" rx="2.5" fill="#263241"/>
-  <rect x="986" y="106" width="96" height="136" rx="10" fill="#0E1A22" stroke="#1B2A33"/>
-  <text x="1034" y="172" text-anchor="middle" class="mono" font-size="34" font-weight="700" fill="#3DDC84">&gt;_</text>
-  <circle cx="1012" cy="222" r="3" fill="#3DDC84"/>
-  <text x="1040" y="226" text-anchor="middle" class="mono" font-size="11" fill="#8B949E">in emulator</text>
-  <rect x="1018" y="250" width="32" height="3" rx="1.5" fill="#263241"/>
+  <!-- braces emblem -->
+  <circle cx="990" cy="168" r="62" fill="#FF8A4C" opacity="0.28" filter="url(#soft)"/>
+  <circle cx="1078" cy="168" r="62" fill="#3DDC84" opacity="0.28" filter="url(#soft)"/>
+  <text x="1034" y="222" text-anchor="middle" class="mono" font-size="156" font-weight="800" letter-spacing="-4" filter="url(#textGlow)"><tspan fill="url(#braceL)">{</tspan><tspan fill="url(#braceR)">}</tspan></text>
 </svg>
