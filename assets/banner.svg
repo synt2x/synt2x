@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" fill="none" role="img" aria-labelledby="bannerTitle bannerDesc">
-  <title id="bannerTitle">synt2x — rust · python · html · android agent skills</title>
-  <desc id="bannerDesc">A dark terminal window. The command whoami prints the name synt2x. The command cat focus.txt prints: rust, python, html, android agent skills. On the right, large curly braces glow: an orange opening brace and a mint closing brace.</desc>
+  <title id="bannerTitle">synt2x — rust · python · typescript · html · opencode</title>
+  <desc id="bannerDesc">A dark terminal window. The command whoami prints the name synt2x. The command cat focus.txt prints: rust, python, typescript, html, opencode. On the right, large curly braces glow: an orange opening brace and a mint closing brace.</desc>
 
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="320" gradientUnits="userSpaceOnUse">
@@ -80,7 +80,7 @@
 
   <!-- focus -->
   <text x="84" y="218" class="mono cmd"><tspan class="prompt">$</tspan> cat focus.txt</text>
-  <text x="84" y="256" class="mono" font-size="23" font-weight="500"><tspan fill="#FF8A4C">rust</tspan><tspan class="muted"> · </tspan><tspan fill="#7DD3FC">python</tspan><tspan class="muted"> · </tspan><tspan fill="#E34F26">html</tspan><tspan class="muted"> · </tspan><tspan fill="#3DDC84">android agent skills</tspan></text>
+  <text x="84" y="256" class="mono" font-size="24" font-weight="500"><tspan fill="#FF8A4C">rust</tspan><tspan class="muted"> · </tspan><tspan fill="#FFD43B">python</tspan><tspan class="muted"> · </tspan><tspan fill="#58A6FF">typescript</tspan><tspan class="muted"> · </tspan><tspan fill="#E34F26">html</tspan><tspan class="muted"> · </tspan><tspan fill="#3DDC84">opencode</tspan></text>
 
   <!-- braces emblem -->
   <circle cx="990" cy="168" r="62" fill="#FF8A4C" opacity="0.28" filter="url(#soft)"/>

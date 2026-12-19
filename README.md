@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=19&pause=1400&color=3DDC84&center=true&vCenter=true&width=720&lines=Tiny+CLIs.+Zero+dependencies.+One+job+each.;Rust,+Python+and+HTML.;Android+agent+skills+that+finish+in+the+emulator." alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=19&pause=1400&color=3DDC84&center=true&vCenter=true&width=720&lines=Tiny+CLIs.+Zero+dependencies.+One+job+each.;Rust,+Python,+TypeScript+and+HTML.;Android+agent+skills+that+finish+in+the+emulator." alt="Typing SVG" />
 </p>
 
 ## { About }
@@ -16,7 +16,7 @@ I'm **Yaroslav** (`synt2x`) — I build small, sharp tools and things that visib
 
 - **Rust** — performance-minded tools with strong guarantees.
 - **Python** — tiny CLIs, standard library only, one file, pipe-friendly.
-- **HTML** — semantic pages and lightweight web interfaces.
+- **TypeScript, HTML & CSS** — interfaces and web prototypes.
 - **Android × AI agents** — Kotlin + Jetpack Compose skills for OpenCode and Claude Code.
 
 ## { Stack }
@@ -24,12 +24,13 @@ I'm **Yaroslav** (`synt2x`) — I build small, sharp tools and things that visib
 <p align="center">
   <img src="https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white" alt="Rust" />
   <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
   <img src="https://img.shields.io/badge/HTML-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML" />
   <br />
-  <img src="https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin" />
-  <img src="https://img.shields.io/badge/Jetpack%20Compose-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white" alt="Jetpack Compose" />
-  <img src="https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android" />
-  <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git" />
+  <img src="https://img.shields.io/badge/CSS-1572B6?style=for-the-badge&logo=css&logoColor=white" alt="CSS" />
+  <img src="https://img.shields.io/badge/Shell-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white" alt="Shell" />
+  <img src="https://img.shields.io/badge/C-A8B9CC?style=for-the-badge&logo=c&logoColor=white" alt="C" />
+  <img src="https://img.shields.io/badge/OpenCode-111820?style=for-the-badge&logo=opencode&logoColor=3DDC84" alt="OpenCode" />
 </p>
 
 ## { Tiny CLIs }

@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=19&pause=1400&color=3DDC84&center=true&vCenter=true&width=720&lines=%D0%9C%D0%B0%D0%BB%D0%B5%D0%BD%D1%8C%D0%BA%D0%B8%D0%B5+CLI.+%D0%9D%D0%BE%D0%BB%D1%8C+%D0%B7%D0%B0%D0%B2%D0%B8%D1%81%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D0%B5%D0%B9.+%D0%9E%D0%B4%D0%BD%D0%B0+%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0.;Rust%2C+Python+%D0%B8+HTML.;Android-%D1%81%D0%BA%D0%B8%D0%BB%D0%BB%D1%8B+%D0%B4%D0%BB%D1%8F+%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%2C+%D0%BA%D0%BE%D1%82%D0%BE%D1%80%D1%8B%D0%B5+%D0%B4%D0%BE%D1%85%D0%BE%D0%B4%D1%8F%D1%82+%D0%B4%D0%BE+%D1%8D%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80%D0%B0." alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=19&pause=1400&color=3DDC84&center=true&vCenter=true&width=720&lines=%D0%9C%D0%B0%D0%BB%D0%B5%D0%BD%D1%8C%D0%BA%D0%B8%D0%B5+CLI.+%D0%9D%D0%BE%D0%BB%D1%8C+%D0%B7%D0%B0%D0%B2%D0%B8%D1%81%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D0%B5%D0%B9.+%D0%9E%D0%B4%D0%BD%D0%B0+%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0.;Rust%2C+Python%2C+TypeScript+%D0%B8+HTML.;Android-%D1%81%D0%BA%D0%B8%D0%BB%D0%BB%D1%8B+%D0%B4%D0%BB%D1%8F+%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%2C+%D0%BA%D0%BE%D1%82%D0%BE%D1%80%D1%8B%D0%B5+%D0%B4%D0%BE%D1%85%D0%BE%D0%B4%D1%8F%D1%82+%D0%B4%D0%BE+%D1%8D%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80%D0%B0." alt="Typing SVG" />
 </p>
 
 ## { Обо мне }
@@ -16,7 +16,7 @@
 
 - **Rust** — производительные инструменты с надёжными гарантиями.
 - **Python** — маленькие CLI: только стандартная библиотека, один файл, удобно для пайпов.
-- **HTML** — семантичные страницы и лёгкие веб-интерфейсы.
+- **TypeScript, HTML и CSS** — интерфейсы и веб-прототипы.
 - **Android × AI-агенты** — скиллы для Kotlin + Jetpack Compose под OpenCode и Claude Code.
 
 ## { Стек }
@@ -24,12 +24,13 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white" alt="Rust" />
   <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
   <img src="https://img.shields.io/badge/HTML-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML" />
   <br />
-  <img src="https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin" />
-  <img src="https://img.shields.io/badge/Jetpack%20Compose-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white" alt="Jetpack Compose" />
-  <img src="https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android" />
-  <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git" />
+  <img src="https://img.shields.io/badge/CSS-1572B6?style=for-the-badge&logo=css&logoColor=white" alt="CSS" />
+  <img src="https://img.shields.io/badge/Shell-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white" alt="Shell" />
+  <img src="https://img.shields.io/badge/C-A8B9CC?style=for-the-badge&logo=c&logoColor=white" alt="C" />
+  <img src="https://img.shields.io/badge/OpenCode-111820?style=for-the-badge&logo=opencode&logoColor=3DDC84" alt="OpenCode" />
 </p>
 
 ## { Маленькие CLI }
