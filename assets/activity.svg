@@ -45,7 +45,7 @@
 
   <!-- header -->
   <text x="44" y="50" class="mono" font-size="16" font-weight="500"><tspan fill="#3DDC84" font-weight="700">$</tspan><tspan fill="#C9D1D9"> ./activity.sh</tspan></text>
-  <text x="956" y="50" text-anchor="end" class="mono" font-size="12" fill="#7D8590">updated 2026-12-19</text>
+  <text x="956" y="50" text-anchor="end" class="mono" font-size="12" fill="#7D8590">updated 2026-12-20</text>
   <path d="M44 68H956" stroke="#1F2A37"/>
 
   <!-- key metrics -->
@@ -183,8 +183,8 @@
     <rect x="906" y="166" width="22" height="22" rx="5" fill="#161F29"/>
     <rect x="906" y="192" width="22" height="22" rx="5" fill="#161F29"/>
     <rect x="906" y="218" width="22" height="22" rx="5" fill="#161F29"/>
-    <rect x="906" y="244" width="22" height="22" rx="5" fill="#2B9A68" stroke="#F0F6FC" stroke-opacity="0.45" stroke-width="1.5"/>
-    <rect x="906" y="270" width="22" height="22" rx="5" fill="#111922" opacity="0.55"/>
+    <rect x="906" y="244" width="22" height="22" rx="5" fill="#2B9A68"/>
+    <rect x="906" y="270" width="22" height="22" rx="5" fill="#161F29" stroke="#F0F6FC" stroke-opacity="0.45" stroke-width="1.5"/>
   </g>
     <text x="640" y="321" class="mono" font-size="11" fill="#7D8590">Less</text>
     <rect x="680" y="310" width="13" height="13" rx="3.5" fill="#161F29"/>
