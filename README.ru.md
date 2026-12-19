@@ -38,11 +38,11 @@
 
 ## Избранные проекты
 
-| Проект | Что делает | Стек |
-| :--- | :--- | :--- |
-| **[apk-starter-pack](https://github.com/synt2x/apk-starter-pack)** | Самодостаточный скилл для агента: собирает Android-приложения на Kotlin + Jetpack Compose и не останавливается, пока приложение не запустится в эмуляторе. <br /> `npx skills add synt2x/apk-starter-pack -g -a opencode` | Kotlin · Compose · OpenCode · Claude Code |
-| **[peremena](https://github.com/synt2x/peremena)** · [демо](https://peremena-zeta.vercel.app) | Школьная соцсеть с анонимками. | Next.js 16 · React 19 · TypeScript · Tailwind v4 · Supabase |
-| **[envguard](https://github.com/synt2x/envguard)** | Проверка и синхронизация `.env` с CI-режимом. Сравнивает ключи в `.env*`-файлах, находит пропущенные, лишние, пустые и placeholder-значения — и никогда не печатает сами значения. | Python 3.11+ · без зависимостей · GitHub Actions |
+| Проект | Что делает |
+| :--- | :--- |
+| **[apk-starter-pack](https://github.com/synt2x/apk-starter-pack)** | Самодостаточный скилл для агента: собирает Android-приложения на Kotlin + Jetpack Compose и не останавливается, пока приложение не запустится в эмуляторе.<br />`npx skills add synt2x/apk-starter-pack -g -a opencode`<br /><sub>Kotlin · Jetpack Compose · OpenCode · Claude Code</sub> |
+| **[peremena](https://github.com/synt2x/peremena)** · [демо](https://peremena-zeta.vercel.app) | Школьная соцсеть с анонимками.<br /><sub>Next.js 16 · React 19 · TypeScript · Tailwind v4 · Supabase</sub> |
+| **[envguard](https://github.com/synt2x/envguard)** | Проверка и синхронизация `.env` с CI-режимом. Сравнивает ключи в `.env*`-файлах, находит пропущенные, лишние, пустые и placeholder-значения — и никогда не печатает сами значения.<br /><sub>Python 3.11+ · без зависимостей · GitHub Actions</sub> |
 
 ## Маленькие CLI
 
