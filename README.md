@@ -53,8 +53,7 @@ Single-purpose Python tools: one file, standard library only, made to be piped.
 ## { Activity }
 
 <p align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=synt2x&show_icons=true&theme=github_dark&hide_border=true&bg_color=0D1117&title_color=3DDC84&icon_color=FF8A4C&text_color=C9D1D9&include_all_commits=true&count_private=true" alt="synt2x GitHub stats" />
-  <img height="170" src="https://streak-stats.demolab.com?user=synt2x&theme=github-dark-blue&hide_border=true&background=0D1117&ring=3DDC84&fire=FF8A4C&currStreakLabel=3DDC84" alt="synt2x GitHub streak" />
+  <img src="assets/activity.svg" alt="synt2x — activity" width="100%" />
 </p>
 
 ---
