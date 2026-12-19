@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="344" viewBox="0 0 1000 344" fill="none" role="img" aria-labelledby="activityTitle activityDesc">
   <title id="activityTitle">synt2x — activity</title>
-  <desc id="activityDesc">49 commits, 12 stars, 4 active days, 1-day longest streak, 1-day current streak, 14 public repositories.</desc>
+  <desc id="activityDesc">50 commits, 12 stars, 4 active days, 1-day longest streak, 1-day current streak, 14 public repositories.</desc>
 
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1000" y2="344" gradientUnits="userSpaceOnUse">
@@ -49,7 +49,7 @@
   <path d="M44 68H956" stroke="#1F2A37"/>
 
   <!-- key metrics -->
-    <text x="48" y="128" class="mono" font-size="42" font-weight="800" fill="url(#valMint)" letter-spacing="-1">49</text>
+    <text x="48" y="128" class="mono" font-size="42" font-weight="800" fill="url(#valMint)" letter-spacing="-1">50</text>
     <text x="49" y="150" class="mono" font-size="11" font-weight="600" fill="#8B949E" letter-spacing="1.3">COMMITS</text>
     <text x="242" y="128" class="mono" font-size="42" font-weight="800" fill="url(#valOrange)" letter-spacing="-1">12</text>
     <text x="243" y="150" class="mono" font-size="11" font-weight="600" fill="#8B949E" letter-spacing="1.3">STARS</text>
