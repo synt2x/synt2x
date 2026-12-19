@@ -32,13 +32,6 @@ I'm **Yaroslav** (`synt2x`) — I build small, sharp tools and things that visib
   <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git" />
 </p>
 
-## { Featured projects }
-
-| Project | What it does |
-| :--- | :--- |
-| **[apk-starter-pack](https://github.com/synt2x/apk-starter-pack)** | A self-contained agent skill that builds Android apps on Kotlin + Jetpack Compose and doesn't stop until the app is running in the emulator.<br />`npx skills add synt2x/apk-starter-pack -g -a opencode`<br /><sub>Kotlin · Jetpack Compose · OpenCode · Claude Code</sub> |
-| **[envguard](https://github.com/synt2x/envguard)** | `.env` checker and synchronizer with CI mode. Compares keys across `.env*` files, reports missing / extra / empty / placeholder keys — and never prints values.<br /><sub>Python 3.11+ · zero deps · GitHub Actions</sub> |
-
 ## { Tiny CLIs }
 
 Single-purpose Python tools: one file, standard library only, made to be piped.

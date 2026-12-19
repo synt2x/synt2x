@@ -32,13 +32,6 @@
   <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git" />
 </p>
 
-## { Избранные проекты }
-
-| Проект | Что делает |
-| :--- | :--- |
-| **[apk-starter-pack](https://github.com/synt2x/apk-starter-pack)** | Самодостаточный скилл для агента: собирает Android-приложения на Kotlin + Jetpack Compose и не останавливается, пока приложение не запустится в эмуляторе.<br />`npx skills add synt2x/apk-starter-pack -g -a opencode`<br /><sub>Kotlin · Jetpack Compose · OpenCode · Claude Code</sub> |
-| **[envguard](https://github.com/synt2x/envguard)** | Проверка и синхронизация `.env` с CI-режимом. Сравнивает ключи в `.env*`-файлах, находит пропущенные, лишние, пустые и placeholder-значения — и никогда не печатает сами значения.<br /><sub>Python 3.11+ · без зависимостей · GitHub Actions</sub> |
-
 ## { Маленькие CLI }
 
 Однозадачные Python-инструменты: один файл, только стандартная библиотека, созданы для пайпов.
