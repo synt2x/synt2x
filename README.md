@@ -3,10 +3,6 @@
 </div>
 
 <p align="center">
-  <strong>English</strong> · <a href="README.ru.md">Русский</a>
-</p>
-
-<p align="center">
   <img src="https://readme-typing-svg.demolab.com?font=Inter&weight=600&size=19&pause=1400&color=FFA476&center=true&vCenter=true&width=720&lines=Tiny+CLIs.+Zero+dependencies.+One+job+each.;Rust,+Python,+TypeScript+and+HTML.;Android+agent+skills+that+finish+in+the+emulator." alt="Typing SVG" />
 </p>
 
