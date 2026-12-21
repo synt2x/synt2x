@@ -174,6 +174,46 @@ def render_svg(stats: dict, today: date, username: str) -> str:
         f'  <path d="M{x} 92V168" stroke="#FFFFFF" stroke-opacity="0.11"/>' for x in separators
     ]
 
+    snow_items = [
+        (24, 22, 0.95, 8, 0.52),
+        (22, 178, 0.82, 24, 0.42),
+        (170, 22, 0.55, 30, 0.36),
+        (332, 21, 0.48, 12, 0.34),
+        (500, 22, 0.55, 20, 0.36),
+        (678, 22, 0.5, 10, 0.34),
+        (976, 178, 0.92, 14, 0.47),
+        (972, 86, 0.56, 12, 0.34),
+        (686, 190, 0.55, 18, 0.32),
+        (450, 190, 0.52, 6, 0.3),
+        (252, 190, 0.46, 22, 0.28),
+        (522, 138, 0.6, 16, 0.24),
+        (124, 76, 0.45, 26, 0.26),
+        (862, 76, 0.44, 10, 0.26),
+    ]
+    snow_svg = ['  <g stroke="#F4F8FF" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">']
+    for x, y, scale, rotation, opacity in snow_items:
+        snow_svg.append(
+            f'    <use href="#flake" transform="translate({x} {y}) scale({scale}) rotate({rotation})" opacity="{opacity}"/>'
+        )
+    snow_svg.append('  </g>')
+    snow_dots = [
+        (136, 36, 1.4, 0.4),
+        (240, 90, 1.2, 0.3),
+        (394, 38, 1.3, 0.35),
+        (520, 72, 1.2, 0.3),
+        (630, 36, 1.3, 0.35),
+        (770, 74, 1.2, 0.3),
+        (842, 182, 1.4, 0.3),
+        (956, 132, 1.2, 0.35),
+        (118, 184, 1.3, 0.32),
+        (706, 98, 1.2, 0.28),
+        (472, 116, 1.2, 0.25),
+    ]
+    snow_svg.append('  <g fill="#F4F8FF">')
+    for x, y, radius, opacity in snow_dots:
+        snow_svg.append(f'    <circle cx="{x}" cy="{y}" r="{radius}" opacity="{opacity}"/>')
+    snow_svg.append('  </g>')
+
     updated = today.isoformat()
     safe_user = html.escape(username)
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" fill="none" role="img" aria-labelledby="activityTitle activityDesc">
@@ -226,6 +266,12 @@ def render_svg(stats: dict, today: date, username: str) -> str:
         <path d="M57 0Q59 11 70 13Q59 15 57 26Q55 15 44 13Q55 11 57 0M59 44Q60 51 68 53Q60 54 59 62Q57 54 50 53Q57 51 59 44"/>
       </g>
     </g>
+    <g id="flake">
+      <path d="M0 -10V10M-8.66 -5 8.66 5M8.66 -5 -8.66 5"/>
+      <path d="M0 -6.2 -2.3 -8.5M0 -6.2 2.3 -8.5M0 6.2 -2.3 8.5M0 6.2 2.3 8.5"/>
+      <path d="M0 -6.2 -2.3 -8.5M0 -6.2 2.3 -8.5M0 6.2 -2.3 8.5M0 6.2 2.3 8.5" transform="rotate(60)"/>
+      <path d="M0 -6.2 -2.3 -8.5M0 -6.2 2.3 -8.5M0 6.2 -2.3 8.5M0 6.2 2.3 8.5" transform="rotate(120)"/>
+    </g>
     <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
       <circle cx="13" cy="13" r="1" fill="#FFFFFF"/>
     </pattern>
@@ -268,6 +314,9 @@ def render_svg(stats: dict, today: date, username: str) -> str:
 {chr(10).join(metric_svg)}
 
   <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="23.5" stroke="#FFFFFF" stroke-opacity="0.24"/>
+
+  <!-- snowflakes -->
+{chr(10).join(snow_svg)}
 </svg>
 '''
 

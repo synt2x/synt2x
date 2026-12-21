@@ -48,6 +48,12 @@
         <path d="M57 0Q59 11 70 13Q59 15 57 26Q55 15 44 13Q55 11 57 0M59 44Q60 51 68 53Q60 54 59 62Q57 54 50 53Q57 51 59 44"/>
       </g>
     </g>
+    <g id="flake">
+      <path d="M0 -10V10M-8.66 -5 8.66 5M8.66 -5 -8.66 5"/>
+      <path d="M0 -6.2 -2.3 -8.5M0 -6.2 2.3 -8.5M0 6.2 -2.3 8.5M0 6.2 2.3 8.5"/>
+      <path d="M0 -6.2 -2.3 -8.5M0 -6.2 2.3 -8.5M0 6.2 -2.3 8.5M0 6.2 2.3 8.5" transform="rotate(60)"/>
+      <path d="M0 -6.2 -2.3 -8.5M0 -6.2 2.3 -8.5M0 6.2 -2.3 8.5M0 6.2 2.3 8.5" transform="rotate(120)"/>
+    </g>
     <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
       <circle cx="13" cy="13" r="1" fill="#FFFFFF"/>
     </pattern>
@@ -105,4 +111,35 @@
   <text x="883" y="161" text-anchor="middle" class="ui" font-size="10.5" font-weight="650" fill="#C5C1CB" fill-opacity="0.74" letter-spacing="1.25">PUBLIC REPOS</text>
 
   <rect x="0.5" y="0.5" width="999" height="209" rx="23.5" stroke="#FFFFFF" stroke-opacity="0.24"/>
+
+  <!-- snowflakes -->
+  <g stroke="#F4F8FF" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#flake" transform="translate(24 22) scale(0.95) rotate(8)" opacity="0.52"/>
+    <use href="#flake" transform="translate(22 178) scale(0.82) rotate(24)" opacity="0.42"/>
+    <use href="#flake" transform="translate(170 22) scale(0.55) rotate(30)" opacity="0.36"/>
+    <use href="#flake" transform="translate(332 21) scale(0.48) rotate(12)" opacity="0.34"/>
+    <use href="#flake" transform="translate(500 22) scale(0.55) rotate(20)" opacity="0.36"/>
+    <use href="#flake" transform="translate(678 22) scale(0.5) rotate(10)" opacity="0.34"/>
+    <use href="#flake" transform="translate(976 178) scale(0.92) rotate(14)" opacity="0.47"/>
+    <use href="#flake" transform="translate(972 86) scale(0.56) rotate(12)" opacity="0.34"/>
+    <use href="#flake" transform="translate(686 190) scale(0.55) rotate(18)" opacity="0.32"/>
+    <use href="#flake" transform="translate(450 190) scale(0.52) rotate(6)" opacity="0.3"/>
+    <use href="#flake" transform="translate(252 190) scale(0.46) rotate(22)" opacity="0.28"/>
+    <use href="#flake" transform="translate(522 138) scale(0.6) rotate(16)" opacity="0.24"/>
+    <use href="#flake" transform="translate(124 76) scale(0.45) rotate(26)" opacity="0.26"/>
+    <use href="#flake" transform="translate(862 76) scale(0.44) rotate(10)" opacity="0.26"/>
+  </g>
+  <g fill="#F4F8FF">
+    <circle cx="136" cy="36" r="1.4" opacity="0.4"/>
+    <circle cx="240" cy="90" r="1.2" opacity="0.3"/>
+    <circle cx="394" cy="38" r="1.3" opacity="0.35"/>
+    <circle cx="520" cy="72" r="1.2" opacity="0.3"/>
+    <circle cx="630" cy="36" r="1.3" opacity="0.35"/>
+    <circle cx="770" cy="74" r="1.2" opacity="0.3"/>
+    <circle cx="842" cy="182" r="1.4" opacity="0.3"/>
+    <circle cx="956" cy="132" r="1.2" opacity="0.35"/>
+    <circle cx="118" cy="184" r="1.3" opacity="0.32"/>
+    <circle cx="706" cy="98" r="1.2" opacity="0.28"/>
+    <circle cx="472" cy="116" r="1.2" opacity="0.25"/>
+  </g>
 </svg>
