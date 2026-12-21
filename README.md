@@ -60,7 +60,9 @@ Zero-dependency Python tools for the terminal and pipes.
 ## { Activity }
 
 <p align="center">
-  <img src="assets/activity.svg" alt="synt2x — activity" width="100%" />
+  <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fsearch%2Fcommits%3Fq%3Dauthor%3Asynt2x%26per_page%3D1&query=%24.total_count&label=commits&style=for-the-badge&labelColor=1D2A21&color=12160F&logo=git&logoColor=3DDC84" alt="Public commits" />
+  <img src="https://img.shields.io/github/stars/synt2x?style=for-the-badge&label=stars&labelColor=1D2A21&color=12160F&logo=github&logoColor=FF9D65" alt="Stars" />
+  <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fusers%2Fsynt2x&query=%24.public_repos&label=public%20repos&style=for-the-badge&labelColor=1D2A21&color=12160F&logo=github&logoColor=3DDC84" alt="Public repositories" />
 </p>
 
 ---
