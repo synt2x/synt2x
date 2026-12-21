@@ -25,9 +25,6 @@ API_ROOT = os.environ.get("GITHUB_API_URL", "https://api.github.com")
 USER_AGENT = "synt2x-activity-card"
 # Commits in these repositories are authored in UTC+3; use that for day buckets.
 TZ = timezone(timedelta(hours=3))
-WEEKS = 16
-MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-LEVEL_COLORS = ["#ffffff12", "#6E4A48", "#C27653", "#FFA476", "#FFE5A6"]
 
 
 def log(message: str) -> None:
@@ -131,40 +128,6 @@ def streaks(days: Counter, today: date) -> tuple[int, int]:
     return current, longest
 
 
-def level(count: int) -> int:
-    if count <= 0:
-        return 0
-    if count < 5:
-        return 1
-    if count < 15:
-        return 2
-    if count < 30:
-        return 3
-    return 4
-
-
-def month_labels(start_monday: date, weeks: int) -> list[tuple[int, str]]:
-    labels: list[tuple[int, str]] = []
-    seen: set[int] = set()
-    for column in range(weeks):
-        monday = start_monday + timedelta(weeks=column)
-        sunday = monday + timedelta(days=6)
-        label: str | None = None
-        if column == 0:
-            month = sunday.month
-            seen.add(month)
-            label = MONTHS[month - 1]
-        for offset in range(7):
-            day = monday + timedelta(days=offset)
-            if day.day == 1 and day.month not in seen:
-                seen.add(day.month)
-                label = MONTHS[day.month - 1]
-                break
-        if label:
-            labels.append((column, label))
-    return labels
-
-
 def metrics(days: Counter, repos: list[dict], today: date) -> dict:
     total_commits = sum(days.values())
     active_days = sum(1 for count in days.values() if count > 0)
@@ -179,71 +142,8 @@ def metrics(days: Counter, repos: list[dict], today: date) -> dict:
     }
 
 
-def render_svg(days: Counter, stats: dict, today: date, username: str) -> str:
-    width, height = 1000, 360
-    heat_x, heat_y = 538, 128
-    cell, gap, pitch = 22, 4, 26
-    heat_w = WEEKS * pitch - gap
-    heat_h = 7 * pitch - gap
-
-    # Calendar grid: 16 full weeks ending with the week that contains today.
-    current_monday = today - timedelta(days=today.weekday())
-    start_monday = current_monday - timedelta(weeks=WEEKS - 1)
-
-    cells: list[str] = []
-    for column in range(WEEKS):
-        for row in range(7):
-            day = start_monday + timedelta(weeks=column, days=row)
-            x = heat_x + column * pitch
-            y = heat_y + row * pitch
-            if day > today:
-                cells.append(
-                    f'    <rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="5" fill="#ffffff" fill-opacity="0.04"/>'
-                )
-                continue
-            count = int(days.get(day, 0))
-            color = LEVEL_COLORS[level(count)]
-            today_ring = ""
-            if day == today:
-                today_ring = ' stroke="#ffffff" stroke-opacity="0.8" stroke-width="1.5"'
-            cells.append(
-                f'    <rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="5" fill="{color}"{today_ring}/>'
-            )
-
-    month_text = []
-    for column, label in month_labels(start_monday, WEEKS):
-        x = heat_x + column * pitch
-        month_text.append(
-            f'    <text x="{x}" y="120" class="ui" font-size="10.5" font-weight="500" fill="#C5C1CB" fill-opacity="0.72">{label}</text>'
-        )
-
-    weekday_text = []
-    for row, label in ((0, "Mon"), (2, "Wed"), (4, "Fri")):
-        y = heat_y + row * pitch + 15
-        weekday_text.append(
-            f'    <text x="{heat_x - 12}" y="{y}" text-anchor="end" class="ui" font-size="10.5" font-weight="500" fill="#C5C1CB" fill-opacity="0.66">{label}</text>'
-        )
-
-    # Legend, centered under the heatmap.
-    less_w, more_w = 26, 30
-    square = 12
-    square_gap = 4
-    samples_w = 5 * square + 4 * square_gap
-    total_legend = less_w + 10 + samples_w + 10 + more_w
-    legend_x = heat_x + (heat_w - total_legend) / 2
-    legend_y = heat_y + heat_h + 10
-    legend = [
-        f'    <text x="{legend_x:.0f}" y="{legend_y + 10}" class="ui" font-size="10.5" font-weight="500" fill="#C5C1CB" fill-opacity="0.7">Less</text>',
-    ]
-    samples_x = legend_x + less_w + 10
-    for index, color in enumerate(LEVEL_COLORS):
-        x = samples_x + index * (square + square_gap)
-        legend.append(
-            f'    <rect x="{x:.0f}" y="{legend_y}" width="{square}" height="{square}" rx="3.5" fill="{color}"/>'
-        )
-    legend.append(
-        f'    <text x="{samples_x + samples_w + 10:.0f}" y="{legend_y + 10}" class="ui" font-size="10.5" font-weight="500" fill="#C5C1CB" fill-opacity="0.7">More</text>'
-    )
+def render_svg(stats: dict, today: date, username: str) -> str:
+    width, height = 1000, 210
 
     items = [
         ("total_commits", "COMMITS", "url(#valPeach)"),
@@ -253,27 +153,32 @@ def render_svg(days: Counter, stats: dict, today: date, username: str) -> str:
         ("active_days", "ACTIVE DAYS", "url(#valPeach)"),
         ("public_repos", "PUBLIC REPOS", "url(#valCoral)"),
     ]
+    centers = [117, 270, 423, 577, 730, 883]
+    separators = [193, 347, 500, 653, 807]
+    value_y, label_y = 140, 161
+
     metric_svg: list[str] = []
-    column_x = [44, 236]
-    row_y = [128, 200, 272]
     for index, item in enumerate(items):
         key, label, fill = item[0], item[1], item[2]
         suffix = item[3] if len(item) > 3 else ""
         value = f"{stats[key]}{suffix}"
-        x = column_x[index % 2]
-        y = row_y[index // 2]
+        x = centers[index]
         metric_svg.append(
-            f'    <text x="{x}" y="{y}" class="ui" font-size="42" font-weight="680" fill="{fill}" letter-spacing="-1.2" filter="url(#numGlow)">{value}</text>'
+            f'  <text x="{x}" y="{value_y}" text-anchor="middle" class="ui" font-size="42" font-weight="680" fill="{fill}" letter-spacing="-1.2" filter="url(#numGlow)">{value}</text>'
         )
         metric_svg.append(
-            f'    <text x="{x + 1}" y="{y + 21}" class="ui" font-size="10.5" font-weight="650" fill="#C5C1CB" fill-opacity="0.74" letter-spacing="1.25">{label}</text>'
+            f'  <text x="{x}" y="{label_y}" text-anchor="middle" class="ui" font-size="10.5" font-weight="650" fill="#C5C1CB" fill-opacity="0.74" letter-spacing="1.25">{label}</text>'
         )
+
+    separator_svg = [
+        f'  <path d="M{x} 92V168" stroke="#FFFFFF" stroke-opacity="0.11"/>' for x in separators
+    ]
 
     updated = today.isoformat()
     safe_user = html.escape(username)
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" fill="none" role="img" aria-labelledby="activityTitle activityDesc">
   <title id="activityTitle">{safe_user} — activity</title>
-  <desc id="activityDesc">{stats["total_commits"]} commits, {stats["stars"]} stars, {stats["active_days"]} active days, {stats["longest_streak"]}-day longest streak, {stats["current_streak"]}-day current streak, {stats["public_repos"]} public repositories.</desc>
+  <desc id="activityDesc">{stats["total_commits"]} commits, {stats["stars"]} stars, {stats["longest_streak"]}-day longest streak, {stats["current_streak"]}-day current streak, {stats["active_days"]} active days, {stats["public_repos"]} public repositories.</desc>
 
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="{width}" y2="{height}" gradientUnits="userSpaceOnUse">
@@ -282,24 +187,24 @@ def render_svg(days: Counter, stats: dict, today: date, username: str) -> str:
       <stop offset="0.6" stop-color="#28202F"/>
       <stop offset="1" stop-color="#1F1A2C"/>
     </linearGradient>
-    <radialGradient id="glowWarm" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(90 26) rotate(90) scale(430 330)">
+    <radialGradient id="glowWarm" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(90 16) rotate(90) scale(430 240)">
       <stop offset="0" stop-color="#FF9C66" stop-opacity="0.66"/>
       <stop offset="0.42" stop-color="#FF7A52" stop-opacity="0.27"/>
       <stop offset="0.75" stop-color="#FF7A52" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="glowViolet" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(918 64) rotate(90) scale(360 300)">
+    <radialGradient id="glowViolet" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(918 36) rotate(90) scale(360 220)">
       <stop offset="0" stop-color="#A570FF" stop-opacity="0.40"/>
       <stop offset="0.72" stop-color="#A570FF" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="glowCyan" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(820 {height}) rotate(90) scale(280 230)">
+    <radialGradient id="glowCyan" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(820 {height}) rotate(90) scale(280 170)">
       <stop offset="0" stop-color="#72D9FF" stop-opacity="0.20"/>
       <stop offset="0.7" stop-color="#72D9FF" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="glowCoral" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(470 {height}) rotate(90) scale(330 210)">
+    <radialGradient id="glowCoral" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(470 {height}) rotate(90) scale(330 160)">
       <stop offset="0" stop-color="#FF633A" stop-opacity="0.24"/>
       <stop offset="0.7" stop-color="#FF633A" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="glass" x1="16" y1="14" x2="984" y2="346" gradientUnits="userSpaceOnUse">
+    <linearGradient id="glass" x1="16" y1="14" x2="984" y2="196" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#342A40" stop-opacity="0.62"/>
       <stop offset="1" stop-color="#1B1625" stop-opacity="0.64"/>
     </linearGradient>
@@ -350,7 +255,7 @@ def render_svg(days: Counter, stats: dict, today: date, username: str) -> str:
   </g>
 
   <!-- frosted glass panel -->
-  <rect x="16" y="14" width="968" height="332" rx="24" fill="url(#glass)" stroke="#FFFFFF" stroke-opacity="0.20"/>
+  <rect x="16" y="14" width="968" height="182" rx="24" fill="url(#glass)" stroke="#FFFFFF" stroke-opacity="0.20"/>
   <path d="M40 64H960" stroke="#FFFFFF" stroke-opacity="0.10"/>
 
   <!-- header -->
@@ -359,18 +264,8 @@ def render_svg(days: Counter, stats: dict, today: date, username: str) -> str:
   <text x="960" y="45.5" text-anchor="end" class="ui" font-size="11.5" font-weight="500" fill="#C5C1CB" fill-opacity="0.72">updated <tspan fill="#FFFFFF" fill-opacity="0.92" font-weight="650">{updated}</tspan></text>
 
   <!-- key metrics -->
+{chr(10).join(separator_svg)}
 {chr(10).join(metric_svg)}
-
-  <path d="M466 88V318" stroke="#FFFFFF" stroke-opacity="0.12"/>
-
-  <!-- commit calendar: {WEEKS} weeks -->
-  <text x="{heat_x}" y="98" class="ui" font-size="10" font-weight="650" fill="#FFA476" fill-opacity="0.94" letter-spacing="1.25">COMMITS · LAST {WEEKS} WEEKS</text>
-{chr(10).join(month_text)}
-{chr(10).join(weekday_text)}
-  <g>
-{chr(10).join(cells)}
-  </g>
-{chr(10).join(legend)}
 
   <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="23.5" stroke="#FFFFFF" stroke-opacity="0.24"/>
 </svg>
@@ -400,7 +295,7 @@ def main() -> int:
     days = fetch_commit_days(api_root, token, args.username, repos)
     today = date.fromisoformat(args.today) if args.today else datetime.now(TZ).date()
     stats = metrics(days, repos, today)
-    svg = render_svg(days, stats, today, args.username)
+    svg = render_svg(stats, today, args.username)
 
     output = Path(args.out)
     output.parent.mkdir(parents=True, exist_ok=True)
