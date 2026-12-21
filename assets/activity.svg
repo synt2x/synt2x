@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="360" viewBox="0 0 1000 360" fill="none" role="img" aria-labelledby="activityTitle activityDesc">
   <title id="activityTitle">synt2x — activity</title>
-  <desc id="activityDesc">52 commits, 12 stars, 5 active days, 1-day longest streak, 1-day current streak, 14 public repositories.</desc>
+  <desc id="activityDesc">53 commits, 12 stars, 5 active days, 1-day longest streak, 1-day current streak, 14 public repositories.</desc>
 
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1000" y2="360" gradientUnits="userSpaceOnUse">
@@ -86,7 +86,7 @@
   <text x="960" y="45.5" text-anchor="end" class="ui" font-size="11.5" font-weight="500" fill="#C5C1CB" fill-opacity="0.72">updated <tspan fill="#FFFFFF" fill-opacity="0.92" font-weight="650">2026-12-21</tspan></text>
 
   <!-- key metrics -->
-    <text x="44" y="128" class="ui" font-size="42" font-weight="680" fill="url(#valPeach)" letter-spacing="-1.2" filter="url(#numGlow)">52</text>
+    <text x="44" y="128" class="ui" font-size="42" font-weight="680" fill="url(#valPeach)" letter-spacing="-1.2" filter="url(#numGlow)">53</text>
     <text x="45" y="149" class="ui" font-size="10.5" font-weight="650" fill="#C5C1CB" fill-opacity="0.74" letter-spacing="1.25">COMMITS</text>
     <text x="236" y="128" class="ui" font-size="42" font-weight="680" fill="url(#valCoral)" letter-spacing="-1.2" filter="url(#numGlow)">12</text>
     <text x="237" y="149" class="ui" font-size="10.5" font-weight="650" fill="#C5C1CB" fill-opacity="0.74" letter-spacing="1.25">STARS</text>
