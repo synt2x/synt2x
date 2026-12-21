@@ -32,12 +32,20 @@ I'm **Yaroslav** (`synt2x`) — I build small, sharp tools and things that visib
   <img src="https://img.shields.io/badge/C-252335?style=for-the-badge&logo=c&logoColor=C5C1CB" alt="C" />
 </p>
 
+## { Skills }
+
+| Skill | What it does |
+| :--- | :--- |
+| **[`rust-qua`](https://github.com/synt2x/rust-qua)** | Rust skill for coding agents: review, tests, clippy, performance — and building or rewriting apps in Rust. |
+| **[`apk-starter`](https://github.com/synt2x/apk-starter-pack)** | Android skill for coding agents: builds Kotlin + Jetpack Compose apps and doesn't stop until the app is running in the emulator. |
+
 ## { Tiny CLIs }
 
-Single-purpose Python tools: one file, standard library only, made to be piped.
+Zero-dependency Python tools for the terminal and pipes.
 
 | Tool | What it does |
 | :--- | :--- |
+| [`envguard`](https://github.com/synt2x/envguard) | `.env` checker and synchronizer with CI mode — compares keys across `.env*` files and never prints values |
 | [`json-pretty`](https://github.com/synt2x/json-pretty) | Pretty-print JSON from a file or stdin |
 | [`epoch`](https://github.com/synt2x/epoch) | Convert between Unix epoch values and human-readable dates |
 | [`port`](https://github.com/synt2x/port) | Check whether a TCP port is free |

@@ -32,12 +32,20 @@
   <img src="https://img.shields.io/badge/C-252335?style=for-the-badge&logo=c&logoColor=C5C1CB" alt="C" />
 </p>
 
+## { Скиллы }
+
+| Скилл | Что делает |
+| :--- | :--- |
+| **[`rust-qua`](https://github.com/synt2x/rust-qua)** | Rust-скилл для кодинг-агентов: ревью, тесты, clippy, производительность — и сборка или переписывание приложений на Rust. |
+| **[`apk-starter`](https://github.com/synt2x/apk-starter-pack)** | Android-скилл для кодинг-агентов: собирает приложения на Kotlin + Jetpack Compose и не останавливается, пока приложение не запустится в эмуляторе. |
+
 ## { Маленькие CLI }
 
-Однозадачные Python-инструменты: один файл, только стандартная библиотека, созданы для пайпов.
+Однозадачные Python-инструменты без зависимостей — для терминала и пайпов.
 
 | Инструмент | Что делает |
 | :--- | :--- |
+| [`envguard`](https://github.com/synt2x/envguard) | Проверка и синхронизация `.env` с CI-режимом: сравнивает ключи в `.env*`-файлах и никогда не печатает значения |
 | [`json-pretty`](https://github.com/synt2x/json-pretty) | Красиво печатает JSON из файла или stdin |
 | [`epoch`](https://github.com/synt2x/epoch) | Переводит Unix epoch в читаемые даты и обратно |
 | [`port`](https://github.com/synt2x/port) | Проверяет, свободен ли TCP-порт |
