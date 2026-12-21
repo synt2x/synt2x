@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/banner.svg" alt="synt2x — terminal banner" width="100%" />
+  <img src="assets/banner.png" alt="synt2x — RustonOS-style glass desktop banner" width="100%" />
 </div>
 
 <p align="center">
@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=19&pause=1400&color=3DDC84&center=true&vCenter=true&width=720&lines=Tiny+CLIs.+Zero+dependencies.+One+job+each.;Rust,+Python,+TypeScript+and+HTML.;Android+agent+skills+that+finish+in+the+emulator." alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Inter&weight=600&size=19&pause=1400&color=FFA476&center=true&vCenter=true&width=720&lines=Tiny+CLIs.+Zero+dependencies.+One+job+each.;Rust,+Python,+TypeScript+and+HTML.;Android+agent+skills+that+finish+in+the+emulator." alt="Typing SVG" />
 </p>
 
 ## { About }
@@ -22,14 +22,14 @@ I'm **Yaroslav** (`synt2x`) — I build small, sharp tools and things that visib
 ## { Stack }
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white" alt="Rust" />
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/HTML-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML" />
+  <img src="https://img.shields.io/badge/Rust-252335?style=for-the-badge&logo=rust&logoColor=FFA476" alt="Rust" />
+  <img src="https://img.shields.io/badge/Python-252335?style=for-the-badge&logo=python&logoColor=FFD27D" alt="Python" />
+  <img src="https://img.shields.io/badge/TypeScript-252335?style=for-the-badge&logo=typescript&logoColor=72D9FF" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/HTML-252335?style=for-the-badge&logo=html5&logoColor=FF8A5B" alt="HTML" />
   <br />
-  <img src="https://img.shields.io/badge/CSS-1572B6?style=for-the-badge&logo=css&logoColor=white" alt="CSS" />
-  <img src="https://img.shields.io/badge/Shell-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white" alt="Shell" />
-  <img src="https://img.shields.io/badge/C-A8B9CC?style=for-the-badge&logo=c&logoColor=white" alt="C" />
+  <img src="https://img.shields.io/badge/CSS-252335?style=for-the-badge&logo=css&logoColor=D7A1FF" alt="CSS" />
+  <img src="https://img.shields.io/badge/Shell-252335?style=for-the-badge&logo=gnubash&logoColor=72DFAA" alt="Shell" />
+  <img src="https://img.shields.io/badge/C-252335?style=for-the-badge&logo=c&logoColor=C5C1CB" alt="C" />
 </p>
 
 ## { Tiny CLIs }
