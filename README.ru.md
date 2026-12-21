@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/banner.png" alt="synt2x — баннер в стиле стеклянного рабочего стола RustonOS" width="100%" />
+  <img src="assets/banner.png" alt="synt2x — стеклянный баннер" width="100%" />
 </div>
 
 <p align="center">

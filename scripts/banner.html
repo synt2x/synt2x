@@ -2,439 +2,189 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>synt2x — RustonOS style profile banner</title>
+<title>synt2x — glass banner</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { width: 1200px; height: 420px; overflow: hidden; }
+  html, body { width: 1200px; height: 380px; overflow: hidden; }
   body {
     font-family: Inter, 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
     color: #fff;
-    background: #28202f;
+    background: #1e1728;
   }
   .banner {
     position: relative;
     width: 1200px;
-    height: 420px;
+    height: 380px;
     overflow: hidden;
     isolation: isolate;
-  }
-  .wall {
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    background: url('../assets/rustonos/sunset.jpg') center 54% / cover no-repeat;
-  }
-  .vignette {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
     background:
-      linear-gradient(180deg, rgba(20, 15, 28, .16) 0%, transparent 28%, transparent 72%, rgba(20, 15, 28, .22) 100%);
+      radial-gradient(56% 88% at 10% 12%, rgba(255, 156, 102, .72) 0%, rgba(255, 122, 82, .30) 40%, transparent 72%),
+      radial-gradient(42% 64% at 92% 20%, rgba(165, 112, 255, .42) 0%, transparent 70%),
+      radial-gradient(46% 64% at 82% 104%, rgba(114, 217, 255, .22) 0%, transparent 70%),
+      radial-gradient(70% 92% at 48% 110%, rgba(255, 99, 58, .34) 0%, transparent 66%),
+      linear-gradient(120deg, #211a2b 0%, #2c1f31 38%, #28202f 60%, #1f1a2c 100%);
   }
-
-  /* ---------- top bar ---------- */
-  header {
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 40px;
-    display: flex;
-    align-items: center;
-    gap: 3px;
-    padding: 0 17px;
-    background: rgba(33, 28, 43, .62);
-    -webkit-backdrop-filter: blur(22px) saturate(125%);
-    backdrop-filter: blur(22px) saturate(125%);
-    border-bottom: 1px solid rgba(255, 255, 255, .10);
-    font-size: 13px;
-    font-weight: 500;
-    z-index: 10;
-  }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: -.35px;
-    padding: 5px 8px;
-  }
-  .brand svg { color: #ffab7d; }
-  .tb-sep { width: 1px; height: 16px; background: rgba(255, 255, 255, .24); margin: 0 6px; flex: none; }
-  .tb-btn {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 9px;
-    border-radius: 7px;
-    font-size: 12.5px;
-    color: rgba(255, 255, 255, .95);
-    white-space: nowrap;
-  }
-  .tb-btn svg { opacity: .72; }
-  .date {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    font-size: 12.5px;
-    color: rgba(255, 255, 255, .94);
-    text-shadow: 0 1px 4px rgba(10, 8, 23, .35);
-  }
-  .date b { font-weight: 700; }
-  .date span.muted { color: rgba(255, 255, 255, .62); font-weight: 500; }
-  .status {
-    margin-left: auto;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    opacity: .94;
-  }
-  .status svg, .bell svg { display: block; }
-  .bell { position: relative; padding: 4px 5px; }
-  .bell em {
-    position: absolute;
-    right: 3px; top: 2px;
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: #ffa36f;
-    box-shadow: 0 0 7px rgba(255, 163, 111, .6);
-  }
-
-  /* ---------- desktop shortcuts ---------- */
-  .shortcuts {
-    position: absolute;
-    top: 64px;
-    left: 24px;
-    display: grid;
-    gap: 15px;
-    color: #fff;
-    z-index: 2;
-  }
-  .shortcut {
-    width: 86px;
-    display: grid;
-    justify-items: center;
-    gap: 5px;
-    font-size: 12px;
-    font-weight: 500;
-    text-shadow: 0 1px 5px #080717, 0 1px 3px rgba(0, 0, 0, .6);
-    padding: 4px 0;
-  }
-  .shortcut .ico {
-    width: 50px; height: 48px;
-    display: grid;
-    place-items: center;
-    filter: drop-shadow(0 3px 4px rgba(16, 9, 38, .34));
-  }
-
-  /* ---------- glass window ---------- */
-  .window {
-    position: absolute;
-    top: 58px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 642px;
-    border-radius: 21px;
-    background: rgba(31, 28, 38, .80);
-    -webkit-backdrop-filter: blur(34px) saturate(124%);
-    backdrop-filter: blur(34px) saturate(124%);
-    border: 1px solid rgba(255, 255, 255, .22);
-    box-shadow:
-      0 22px 65px rgba(10, 8, 23, .45),
-      0 4px 16px rgba(9, 9, 25, .24),
-      inset 0 1px rgba(255, 255, 255, .08);
-    overflow: hidden;
-    z-index: 5;
-  }
-  .titlebar {
-    height: 42px;
-    display: flex;
-    align-items: center;
-    padding: 0 9px 0 16px;
-    border-bottom: 1px solid rgba(255, 255, 255, .12);
-    font-size: 13.5px;
-    font-weight: 600;
-    letter-spacing: -.1px;
-  }
-  .titlebar .mini { width: 22px; height: 22px; margin-right: 7px; display: grid; place-items: center; }
-  .titlebar .mini svg { width: 19px; height: 19px; filter: drop-shadow(0 1px 8px rgba(255, 132, 72, .45)); }
-  .win-controls { margin-left: auto; display: flex; gap: 2px; }
-  .win-controls .ctl {
-    width: 30px; height: 28px;
-    display: grid;
-    place-items: center;
-    border-radius: 7px;
-    color: rgba(255, 255, 255, .86);
-  }
-  .win-controls .ctl.close { color: rgba(255, 255, 255, .9); }
-
-  .win-body {
-    padding: 13px 22px 12px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  .hero {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .hero .spark { width: 36px; height: 33px; filter: drop-shadow(0 1px 15px rgba(255, 132, 72, .5)); }
-  .hero h1 {
-    font-size: 33px;
-    font-weight: 700;
-    letter-spacing: -1.05px;
-    line-height: 1;
-  }
-  .tagline {
-    margin-top: 7px;
-    font-size: 13px;
-    color: rgba(255, 255, 255, .72);
-    letter-spacing: -.05px;
-  }
-  .actions {
-    width: 100%;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-top: 13px;
-  }
-  .action {
-    height: 35px;
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    padding: 0 13px;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, .065);
-    border: 1px solid rgba(255, 255, 255, .115);
-    font-size: 13px;
-    font-weight: 500;
-    color: #fff;
-    box-shadow: inset 0 1px rgba(255, 255, 255, .03);
-  }
-  .action svg { flex: none; }
-  .win-foot {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    margin-top: 12px;
-    font-size: 11.5px;
-    color: rgba(255, 255, 255, .68);
-  }
-  .win-foot .dot {
-    width: 7px; height: 7px; border-radius: 50%;
-    background: #72dfaa;
-    box-shadow: 0 0 8px rgba(116, 254, 189, .45);
-    flex: none;
-  }
-  .win-foot .grow { flex: 1; }
-  kbd {
-    font: 10.5px/1 Inter, 'Segoe UI', system-ui, sans-serif;
-    color: rgba(255, 255, 255, .76);
-    background: rgba(255, 255, 255, .075);
-    border: 1px solid rgba(255, 255, 255, .14);
-    border-radius: 6px;
-    padding: 4px 8px;
-  }
-
-  /* ---------- dock ---------- */
-  .dock {
-    position: absolute;
-    left: 50%;
-    bottom: 16px;
-    transform: translateX(-50%);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 9px 13px 10px;
-    border-radius: 24px;
-    background: rgba(37, 35, 53, .66);
-    -webkit-backdrop-filter: blur(26px) saturate(130%);
-    backdrop-filter: blur(26px) saturate(130%);
-    border: 1px solid rgba(255, 255, 255, .14);
-    box-shadow: inset 0 1px rgba(255, 255, 255, .08), 0 6px 26px rgba(5, 4, 22, .32);
-    z-index: 8;
-  }
-  .dock-item {
-    position: relative;
-    width: 42px; height: 42px;
-    display: grid;
-    place-items: center;
-    border-radius: 12px;
-  }
-  .dock-item.tile {
-    box-shadow: inset 0 1px 2px rgba(255, 255, 255, .5), inset 0 -1px 2px rgba(0, 0, 0, .2);
-  }
-  .dock-item svg { display: block; }
-  .dock-item.plain { width: 46px; }
-  .tile.gridIcon {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 3px;
-    padding: 11px;
-    background: linear-gradient(145deg, #716782, #423754);
-  }
-  .tile.gridIcon i { width: 5.5px; height: 5.5px; border-radius: 1.6px; background: #fff; display: block; }
-  .tile.term {
-    background: linear-gradient(145deg, #302a3b, #1c1825);
-    color: #fff;
-    font: 700 15px/1 'JetBrains Mono', Consolas, monospace;
-    letter-spacing: -1px;
-  }
-  .tile.term span { color: #72dfaa; }
-  .tile.ai { background: linear-gradient(140deg, #523b42, #211d2b); }
-  .tile.ai .spark { width: 27px; height: 25px; filter: drop-shadow(0 1px 7px rgba(255, 132, 72, .45)); }
-  .tile.code {
-    background: linear-gradient(145deg, #3aa6ff, #1d6fd8);
-    font: 700 13px/1 'JetBrains Mono', Consolas, monospace;
-    letter-spacing: -1.2px;
-  }
-  .tile.braces {
-    background: linear-gradient(145deg, #3a324a, #201a2c);
-    font: 700 17px/1 'JetBrains Mono', Consolas, monospace;
-    letter-spacing: -2px;
-  }
-  .tile.braces .b1 { color: #ffa476; }
-  .tile.braces .b2 { color: #72d9ff; }
-  .tile.settings {
-    background: linear-gradient(145deg, #5a5568, #343040);
-    color: #fff;
-  }
-  .tile.braces::after {
+  .banner::before {
     content: '';
     position: absolute;
-    bottom: -7px; left: 50%;
-    width: 4px; height: 4px; margin-left: -2px;
-    border-radius: 50%;
-    background: #fff;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, .10) 1px, transparent 1.15px);
+    background-size: 26px 26px;
+    opacity: .22;
+    pointer-events: none;
   }
-  .dock-sep { width: 1px; height: 30px; background: rgba(255, 255, 255, .24); margin: 0 1px; }
+  .ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, .08);
+    pointer-events: none;
+  }
+  .ring.r1 { width: 560px; height: 560px; right: -190px; top: -250px; }
+  .ring.r2 { width: 380px; height: 380px; right: -100px; top: -160px; border-color: rgba(255, 255, 255, .06); }
+
+  .panel {
+    position: absolute;
+    left: 34px; top: 28px; right: 34px; bottom: 28px;
+    border-radius: 28px;
+    padding: 36px 46px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(135deg, rgba(52, 42, 64, .64), rgba(27, 22, 37, .66));
+    -webkit-backdrop-filter: blur(34px) saturate(130%);
+    backdrop-filter: blur(34px) saturate(130%);
+    border: 1px solid rgba(255, 255, 255, .20);
+    box-shadow:
+      0 26px 70px rgba(10, 8, 23, .45),
+      0 4px 16px rgba(9, 9, 25, .22),
+      inset 0 1px rgba(255, 255, 255, .13);
+  }
+
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .who { min-width: 0; }
+  h1 {
+    font-size: 70px;
+    line-height: .96;
+    font-weight: 700;
+    letter-spacing: -2.6px;
+    color: #fff;
+    text-shadow: 0 2px 22px rgba(10, 8, 23, .28);
+  }
+  .tagline {
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16.5px;
+    font-weight: 500;
+    letter-spacing: -.1px;
+    color: rgba(255, 255, 255, .74);
+  }
+  .tagline svg {
+    width: 19px; height: 18px;
+    filter: drop-shadow(0 1px 9px rgba(255, 132, 72, .55));
+    flex: none;
+  }
+
+  .glyph {
+    display: flex;
+    align-items: center;
+    font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+    font-size: 168px;
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -14px;
+    padding: 0 14px 8px 0;
+    flex: none;
+  }
+  .glyph .b1 {
+    background: linear-gradient(160deg, #ffe5a6 0%, #ffa571 50%, #ff633a 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 4px 20px rgba(255, 132, 72, .32));
+  }
+  .glyph .b2 {
+    background: linear-gradient(160deg, #e2f7ff 0%, #8fe2ff 48%, #4fb4ee 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 4px 20px rgba(114, 217, 255, .24));
+  }
+
+  .bottom { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+  .chips { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+  .chip {
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 13px;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, .065);
+    border: 1px solid rgba(255, 255, 255, .125);
+    box-shadow: inset 0 1px rgba(255, 255, 255, .05);
+    font-size: 12.5px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, .94);
+    white-space: nowrap;
+  }
+  .chip i {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    flex: none;
+  }
+  .handle {
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 13px;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, .045);
+    border: 1px solid rgba(255, 255, 255, .10);
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, .62);
+    white-space: nowrap;
+  }
 </style>
 </head>
 <body>
 <div class="banner">
-  <div class="wall"></div>
-  <div class="vignette"></div>
+  <div class="ring r1"></div>
+  <div class="ring r2"></div>
 
-  <!-- shared gradients / symbols -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <linearGradient id="shine" x2=".75" y2="1">
-        <stop stop-color="#ffe5a6"/><stop offset=".52" stop-color="#ffa571"/><stop offset="1" stop-color="#ff633a"/>
-      </linearGradient>
-      <linearGradient id="folderFront" x2="0" y2="1">
-        <stop stop-color="#89daff"/><stop offset="1" stop-color="#2885ee"/>
-      </linearGradient>
-      <symbol id="i-star" viewBox="0 0 72 66">
-        <g fill="url(#shine)">
-          <path d="M31 7 Q33 7 34 12 C38 28 41 30 55 34 Q62 36 55 38 C40 42 38 45 34 60 Q32 68 30 60 C26 45 23 42 8 38 Q1 36 8 34 C23 30 26 27 30 11 Q30 8 31 7"/>
-          <path d="M57 0Q59 11 70 13Q59 15 57 26Q55 15 44 13Q55 11 57 0M59 44Q60 51 68 53Q60 54 59 62Q57 54 50 53Q57 51 59 44"/>
-        </g>
-      </symbol>
-      <symbol id="i-folder" viewBox="0 0 56 52">
-        <path fill="#2380df" d="M2 43V10Q2 5 7 5H20L26 10H49Q54 10 54 15V43Z"/>
-        <rect x="5" y="13" width="46" height="25" rx="3" fill="#d5f4ff"/>
-        <rect x="2" y="16" width="52" height="32" rx="5" fill="url(#folderFront)"/>
-      </symbol>
-    </defs>
-  </svg>
-
-  <header>
-    <div class="brand">
-      <svg width="25" height="21" viewBox="0 0 32 26" fill="currentColor" aria-hidden="true">
-        <path d="M6 13Q7 6 16 6T26 13L31 17L31 21L26 17L29 23L26 23L22 18L23 24H20L18 19H14L12 24H9L10 18L6 23H3L6 17L1 21V17Z"/>
-        <path d="M9 13Q-2 11 3 1L5 6L10 4L7 9L11 10M23 13Q34 11 29 1L27 6L22 4L25 9L21 10"/>
-        <circle cx="12.5" cy="12" r="1.6" fill="#33252a"/>
-        <circle cx="19.5" cy="12" r="1.6" fill="#33252a"/>
-      </svg>
-      RustonOS
-    </div>
-    <i class="tb-sep"></i>
-    <div class="tb-btn">Рабочий стол 1
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-    </div>
-    <div class="date"><span class="muted">synt2x</span><b>·</b><span>profile</span></div>
-    <div class="status">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5.5 5.5 0 0 1 7 0"/><circle cx="12" cy="19" r="1.1" fill="currentColor" stroke="none"/></svg>
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5L11 19Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7" stroke-linecap="round"/></svg>
-      <svg width="22" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="2" y="7" width="17" height="10" rx="2.5"/><path d="M21.5 10.5v3"/><rect x="4.5" y="9.5" width="9" height="5" rx="1" fill="currentColor" stroke="none"/></svg>
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M4 12h5M13 12h7"/><circle cx="16" cy="7" r="2" fill="rgba(33,28,43,.6)"/><circle cx="8" cy="17" r="2" fill="rgba(33,28,43,.6)"/><circle cx="11" cy="12" r="2" fill="rgba(33,28,43,.6)"/></svg>
-    </div>
-    <i class="tb-sep"></i>
-    <div class="bell">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 8 2.5 8h-17S6 15 6 9Z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg>
-      <em></em>
-    </div>
-  </header>
-
-  <section class="shortcuts">
-    <div class="shortcut"><span class="ico"><svg width="48" height="44"><use href="#i-folder"/></svg></span>Проекты</div>
-    <div class="shortcut"><span class="ico"><svg width="48" height="44"><use href="#i-folder"/></svg></span>RustonOS</div>
-    <div class="shortcut"><span class="ico">
-      <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="rgba(245,242,248,.94)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4.2A1.2 1.2 0 0 1 9.2 3h5.6A1.2 1.2 0 0 1 16 4.2V6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
-    </span>Корзина</div>
-  </section>
-
-  <section class="window">
-    <div class="titlebar">
-      <span class="mini"><svg><use href="#i-star"/></svg></span>
-      Профиль
-      <div class="win-controls">
-        <span class="ctl"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M2 6h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
-        <span class="ctl"><svg width="11" height="11" viewBox="0 0 12 12"><rect x="1.5" y="1.5" width="9" height="9" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span>
-        <span class="ctl close"><svg width="11" height="11" viewBox="0 0 12 12"><path d="m2 2 8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
-      </div>
-    </div>
-    <div class="win-body">
-      <div class="hero">
-        <svg class="spark" viewBox="0 0 72 66"><use href="#i-star"/></svg>
+  <div class="panel">
+    <div class="top">
+      <div class="who">
         <h1>synt2x</h1>
-      </div>
-      <div class="tagline">Small tools, visible results.</div>
-      <div class="actions">
-        <div class="action">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffb37a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.1"/><path d="M12 3.2v2.6M12 18.2v2.6M3.2 12h2.6M18.2 12h2.6M5.8 5.8l1.8 1.8M16.4 16.4l1.8 1.8M18.2 5.8l-1.8 1.8M7.6 16.4l-1.8 1.8"/></svg>
-          Rust
-        </div>
-        <div class="action">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffd27d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 5 5-5 5M12 17h6"/></svg>
-          Python
-        </div>
-        <div class="action">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#72d9ff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4c-2.2 0-2.2 3.2-2.2 4S5.4 11 3.5 12c1.9 1 2.3 1.3 2.3 2.1s0 3.9 2.2 3.9M16 4c2.2 0 2.2 3.2 2.2 4s.4 3 2.3 4c-1.9 1-2.3 1.3-2.3 2.1s0 3.9-2.2 3.9"/></svg>
-          TypeScript
-        </div>
-        <div class="action">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff9b72" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m8.5 8-4.5 4 4.5 4M15.5 8l4.5 4-4.5 4M13.4 5.5l-2.8 13"/></svg>
-          HTML
+        <div class="tagline">
+          <svg viewBox="0 0 72 66" aria-hidden="true">
+            <defs>
+              <linearGradient id="shine" x2=".75" y2="1">
+                <stop stop-color="#ffe5a6"/><stop offset=".52" stop-color="#ffa571"/><stop offset="1" stop-color="#ff633a"/>
+              </linearGradient>
+            </defs>
+            <g fill="url(#shine)">
+              <path d="M31 7 Q33 7 34 12 C38 28 41 30 55 34 Q62 36 55 38 C40 42 38 45 34 60 Q32 68 30 60 C26 45 23 42 8 38 Q1 36 8 34 C23 30 26 27 30 11 Q30 8 31 7"/>
+              <path d="M57 0Q59 11 70 13Q59 15 57 26Q55 15 44 13Q55 11 57 0M59 44Q60 51 68 53Q60 54 59 62Q57 54 50 53Q57 51 59 44"/>
+            </g>
+          </svg>
+          Small tools, visible results.
         </div>
       </div>
-      <div class="win-foot">
-        <span class="dot"></span>
-        Открыт к идеям и коллаборациям
-        <span class="grow"></span>
-        <kbd>github.com/synt2x</kbd>
-      </div>
+      <div class="glyph"><span class="b1">{</span><span class="b2">}</span></div>
     </div>
-  </section>
 
-  <nav class="dock">
-    <div class="dock-item tile gridIcon"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="dock-item plain"><svg width="38" height="35"><use href="#i-folder"/></svg></div>
-    <div class="dock-item tile term"><span>&gt;</span>_</div>
-    <div class="dock-item tile ai"><svg class="spark" viewBox="0 0 72 66"><use href="#i-star"/></svg></div>
-    <div class="dock-item tile code">&lt;/&gt;</div>
-    <div class="dock-item tile braces"><span class="b1">{</span><span class="b2">}</span></div>
-    <i class="dock-sep"></i>
-    <div class="dock-item tile settings">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h9M18 7h2M4 17h2M11 17h9M4 12h3M12 12h8"/><circle cx="15.5" cy="7" r="2.2" fill="#4a4558"/><circle cx="8.5" cy="17" r="2.2" fill="#4a4558"/><circle cx="9.5" cy="12" r="2.2" fill="#4a4558"/></svg>
+    <div class="bottom">
+      <div class="chips">
+        <span class="chip"><i style="background:#FFA476;box-shadow:0 0 7px rgba(255,164,118,.65)"></i>Rust</span>
+        <span class="chip"><i style="background:#FFD27D;box-shadow:0 0 7px rgba(255,210,125,.6)"></i>Python</span>
+        <span class="chip"><i style="background:#72D9FF;box-shadow:0 0 7px rgba(114,217,255,.6)"></i>TypeScript</span>
+        <span class="chip"><i style="background:#FF9B72;box-shadow:0 0 7px rgba(255,155,114,.6)"></i>HTML</span>
+        <span class="chip"><i style="background:#D7A1FF;box-shadow:0 0 7px rgba(215,161,255,.6)"></i>CSS</span>
+        <span class="chip"><i style="background:#72DFAA;box-shadow:0 0 7px rgba(114,223,170,.6)"></i>Shell</span>
+        <span class="chip"><i style="background:#C5C1CB"></i>C</span>
+      </div>
+      <div class="handle">github.com/synt2x</div>
     </div>
-  </nav>
+  </div>
 </div>
 </body>
 </html>
