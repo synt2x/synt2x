@@ -17,7 +17,7 @@ I'm **Yaroslav** (`synt2x`) — I build small, sharp tools and things that visib
 - **Rust** — performance-minded tools with strong guarantees.
 - **Python** — tiny CLIs, standard library only, one file, pipe-friendly.
 - **TypeScript, HTML & CSS** — interfaces and web prototypes.
-- **Android × AI agents** — Kotlin + Jetpack Compose skills for Claude Code.
+- **Android × AI agents** — Kotlin + Jetpack Compose skills for AI coding agents.
 
 ## { Stack }
 
