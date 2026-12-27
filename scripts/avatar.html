@@ -1,0 +1,89 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Braces avatar — glass, snow</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 640px; height: 640px; overflow: hidden; }
+  body {
+    position: relative;
+    font-family: Inter, 'Segoe UI', system-ui, sans-serif;
+    background:
+      radial-gradient(56% 88% at 8% 10%, rgba(255,156,102,.78) 0%, rgba(255,122,82,.32) 40%, transparent 72%),
+      radial-gradient(46% 66% at 94% 18%, rgba(165,112,255,.48) 0%, transparent 72%),
+      radial-gradient(48% 64% at 84% 102%, rgba(114,217,255,.26) 0%, transparent 70%),
+      radial-gradient(72% 92% at 46% 108%, rgba(255,99,58,.42) 0%, transparent 66%),
+      linear-gradient(120deg, #211a2b 0%, #2c1f31 38%, #28202f 60%, #1f1a2c 100%);
+  }
+  body::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,.12) 1px, transparent 1.15px);
+    background-size: 26px 26px;
+    opacity: .22;
+  }
+  .braces {
+    position: absolute;
+    left: 0; top: 0;
+    display: flex;
+    font-family: 'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    font-size: 250px;
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -22px;
+    white-space: nowrap;
+    transform: translate(184.5px, 195.5px);
+  }
+  .b1 {
+    background: linear-gradient(160deg, #ffe5a6 0%, #ffa571 50%, #ff633a 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 4px 22px rgba(255,132,72,.34));
+  }
+  .b2 {
+    background: linear-gradient(160deg, #e2f7ff 0%, #8fe2ff 48%, #4fb4ee 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 4px 22px rgba(114,217,255,.26));
+  }
+  .snow {
+    position: absolute; inset: 0;
+    width: 640px; height: 640px;
+    pointer-events: none;
+  }
+</style></head>
+<body>
+  <div class="braces" id="braces"><span class="b1">{</span><span class="b2">}</span></div>
+  <svg class="snow" viewBox="0 0 640 640" fill="none" aria-hidden="true">
+    <defs>
+      <g id="flake">
+        <path d="M0 -10V10M-8.66 -5 8.66 5M8.66 -5 -8.66 5"/>
+        <path d="M0 -6.2 -2.3 -8.5M0 -6.2 2.3 -8.5M0 6.2 -2.3 8.5M0 6.2 2.3 8.5"/>
+        <path d="M0 -6.2 -2.3 -8.5M0 -6.2 2.3 -8.5M0 6.2 -2.3 8.5M0 6.2 2.3 8.5" transform="rotate(60)"/>
+        <path d="M0 -6.2 -2.3 -8.5M0 -6.2 2.3 -8.5M0 6.2 -2.3 8.5M0 6.2 2.3 8.5" transform="rotate(120)"/>
+      </g>
+    </defs>
+    <g stroke="#F4F8FF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <use href="#flake" transform="translate(118 118) scale(1.55) rotate(10)" opacity=".6"/>
+      <use href="#flake" transform="translate(535 108) scale(1.25) rotate(-12)" opacity=".52"/>
+      <use href="#flake" transform="translate(92 316) scale(.95) rotate(24)" opacity=".42"/>
+      <use href="#flake" transform="translate(552 300) scale(1.05) rotate(14)" opacity=".46"/>
+      <use href="#flake" transform="translate(158 526) scale(1.35) rotate(18)" opacity=".5"/>
+      <use href="#flake" transform="translate(492 528) scale(1.45) rotate(-8)" opacity=".5"/>
+      <use href="#flake" transform="translate(320 66) scale(.95) rotate(20)" opacity=".46"/>
+      <use href="#flake" transform="translate(320 574) scale(1.0) rotate(12)" opacity=".46"/>
+      <use href="#flake" transform="translate(208 148) scale(.62) rotate(28)" opacity=".4"/>
+      <use href="#flake" transform="translate(462 148) scale(.58) rotate(6)" opacity=".4"/>
+      <use href="#flake" transform="translate(146 430) scale(.62) rotate(8)" opacity=".36"/>
+      <use href="#flake" transform="translate(498 430) scale(.66) rotate(22)" opacity=".38"/>
+    </g>
+    <g fill="#F4F8FF">
+      <circle cx="214" cy="78" r="2.2" opacity=".5"/>
+      <circle cx="430" cy="82" r="2" opacity=".45"/>
+      <circle cx="80" cy="212" r="2" opacity=".42"/>
+      <circle cx="568" cy="212" r="2.2" opacity=".44"/>
+      <circle cx="240" cy="566" r="2.1" opacity=".46"/>
+      <circle cx="414" cy="576" r="2" opacity=".42"/>
+      <circle cx="64" cy="392" r="1.9" opacity=".38"/>
+      <circle cx="580" cy="392" r="2" opacity=".4"/>
+      <circle cx="150" cy="232" r="1.8" opacity=".36"/>
+      <circle cx="494" cy="232" r="1.8" opacity=".36"/>
+    </g>
+  </svg>
+</body></html>
