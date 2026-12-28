@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>synt2x — neon lime banner</title>
+<title>synt2x ? neural os banner</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1200px; height: 380px; overflow: hidden; }
   body {
     font-family: Inter, 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
     color: #fff;
-    background: #050806;
+    background: #05080d;
   }
   .banner {
     position: relative;
@@ -18,189 +18,143 @@
     overflow: hidden;
     isolation: isolate;
     background:
-      radial-gradient(54% 90% at 6% 16%, rgba(57, 255, 20, .26) 0%, rgba(57, 255, 20, .07) 42%, transparent 72%),
-      radial-gradient(48% 80% at 96% 88%, rgba(57, 255, 20, .18) 0%, transparent 70%),
-      radial-gradient(40% 64% at 78% 6%, rgba(255, 255, 255, .05) 0%, transparent 70%),
-      linear-gradient(120deg, #050806 0%, #0a100b 40%, #070b08 70%, #040705 100%);
+      radial-gradient(52% 90% at 8% 18%, rgba(0, 229, 255, .24) 0%, rgba(0, 120, 255, .09) 42%, transparent 72%),
+      radial-gradient(44% 72% at 92% 84%, rgba(57, 255, 20, .14) 0%, transparent 72%),
+      radial-gradient(38% 56% at 74% 10%, rgba(120, 80, 255, .12) 0%, transparent 72%),
+      linear-gradient(120deg, #05080d 0%, #081018 40%, #060a10 70%, #040608 100%);
   }
   .banner::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(rgba(255, 255, 255, .12) 1px, transparent 1.15px);
-    background-size: 26px 26px;
-    opacity: .18;
-    pointer-events: none;
+    content:'';
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(0,229,255,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity:.45;
   }
-  .swoosh {
-    position: absolute;
-    inset: 0;
-    width: 1200px;
-    height: 380px;
-    pointer-events: none;
-  }
-
+  .net { position:absolute; inset:0; width:1200px; height:380px; pointer-events:none; }
   .panel {
-    position: absolute;
-    left: 34px; top: 28px; right: 34px; bottom: 28px;
-    border-radius: 28px;
-    padding: 36px 46px 32px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    background: linear-gradient(135deg, rgba(14, 21, 15, .72), rgba(5, 8, 6, .78));
-    -webkit-backdrop-filter: blur(30px) saturate(125%);
-    backdrop-filter: blur(30px) saturate(125%);
-    border: 1px solid rgba(57, 255, 20, .26);
-    box-shadow:
-      0 26px 70px rgba(0, 0, 0, .65),
-      0 4px 16px rgba(0, 0, 0, .35),
-      inset 0 1px rgba(160, 255, 140, .12);
+    position:absolute; left:34px; top:28px; right:34px; bottom:28px; border-radius:28px;
+    padding:34px 46px 30px; display:flex; flex-direction:column; justify-content:space-between;
+    background: linear-gradient(135deg, rgba(10,20,30,.74), rgba(5,9,14,.82));
+    -webkit-backdrop-filter: blur(28px) saturate(125%);
+    backdrop-filter: blur(28px) saturate(125%);
+    border: 1px solid rgba(0, 200, 255, .22);
+    box-shadow: 0 26px 70px rgba(0,0,0,.65), 0 4px 16px rgba(0,0,0,.35), inset 0 1px rgba(140,244,255,.10);
   }
-
-  .top { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-  .who { min-width: 0; }
+  .top { display:flex; align-items:center; justify-content:space-between; gap:24px; }
+  .who { min-width:0; }
+  .eyebrow {
+    display:flex; align-items:center; gap:10px; margin-bottom:14px;
+    font-size:12px; font-weight:700; letter-spacing:2.4px; text-transform:uppercase;
+    color: rgba(140,244,255,.72);
+  }
+  .eyebrow .dot { width:7px; height:7px; border-radius:50%; background:#39ff14; box-shadow:0 0 10px rgba(57,255,20,.9); }
   h1 {
-    font-size: 76px;
-    line-height: .96;
-    font-weight: 800;
-    letter-spacing: -3px;
-    color: #f4f7f4;
-    text-shadow: 0 2px 26px rgba(0, 0, 0, .55);
+    font-size:72px; line-height:.96; font-weight:800; letter-spacing:-2.8px; color:#eef7ff;
+    text-shadow: 0 2px 26px rgba(0,0,0,.55);
   }
-  h1 .num {
-    background: linear-gradient(160deg, #c4ffb3 0%, #5bff2e 45%, #39ff14 100%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    display: inline-block;
-    padding: 0 .08em 0 .02em;
-    margin: 0 -.06em 0 -.02em;
-    filter: drop-shadow(0 2px 18px rgba(57, 255, 20, .35));
+  h1 .x {
+    background: linear-gradient(160deg, #8CF4FF 0%, #00C8FF 45%, #39FF14 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    display:inline-block; padding:0 .08em 0 .02em; margin:0 -.06em 0 -.02em;
+    filter: drop-shadow(0 2px 18px rgba(0,200,255,.35));
   }
   .tagline {
-    margin-top: 15px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 16.5px;
-    font-weight: 500;
-    letter-spacing: -.1px;
-    color: rgba(235, 245, 235, .72);
+    margin-top:16px; font-size:16.5px; font-weight:500; letter-spacing:-.1px;
+    color: rgba(225,240,248,.72);
   }
-  .tagline svg {
-    width: 19px; height: 19px;
-    filter: drop-shadow(0 0 8px rgba(57, 255, 20, .65));
-    flex: none;
-  }
-
-  .glyph {
-    display: flex;
-    align-items: center;
-    font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
-    font-size: 176px;
-    line-height: 1;
-    font-weight: 800;
-    letter-spacing: -15px;
-    padding: 0 14px 8px 0;
-    flex: none;
-  }
-  .glyph .b1 {
-    color: #eef3ee;
-    text-shadow: 0 4px 22px rgba(255, 255, 255, .16);
-  }
-  .glyph .b2 {
-    background: linear-gradient(160deg, #c4ffb3 0%, #5bff2e 45%, #39ff14 100%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    display: inline-block;
-    padding: 0 .1em 0 .02em;
-    margin: 0 -.08em 0 -.02em;
-    filter: drop-shadow(0 4px 22px rgba(57, 255, 20, .40));
-  }
-
-  .bottom { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
-  .chips { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+  .mark { flex:none; width:180px; height:180px; }
+  .bottom { display:flex; align-items:center; justify-content:space-between; gap:18px; }
+  .chips { display:flex; align-items:center; gap:8px; flex-wrap:nowrap; }
   .chip {
-    height: 34px;
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 0 13px;
-    border-radius: 11px;
-    background: rgba(57, 255, 20, .055);
-    border: 1px solid rgba(57, 255, 20, .18);
-    box-shadow: inset 0 1px rgba(180, 255, 160, .06);
-    font-size: 12.5px;
-    font-weight: 500;
-    color: rgba(240, 248, 240, .94);
-    white-space: nowrap;
+    height:34px; display:inline-flex; align-items:center; gap:7px; padding:0 13px; border-radius:11px;
+    background: rgba(0,200,255,.06); border:1px solid rgba(0,200,255,.20);
+    box-shadow: inset 0 1px rgba(140,244,255,.06);
+    font-size:12.5px; font-weight:500; color: rgba(236,248,252,.94); white-space:nowrap;
   }
-  .chip i {
-    width: 7px; height: 7px;
-    border-radius: 50%;
-    flex: none;
-  }
+  .chip i { width:7px; height:7px; border-radius:50%; flex:none; }
   .handle {
-    height: 34px;
-    display: inline-flex;
-    align-items: center;
-    padding: 0 13px;
-    border-radius: 11px;
-    background: rgba(255, 255, 255, .04);
-    border: 1px solid rgba(57, 255, 20, .16);
-    font-size: 12px;
-    font-weight: 500;
-    color: rgba(220, 240, 220, .66);
-    white-space: nowrap;
+    height:34px; display:inline-flex; align-items:center; padding:0 13px; border-radius:11px;
+    background: rgba(255,255,255,.04); border:1px solid rgba(0,200,255,.16);
+    font-size:12px; font-weight:500; color: rgba(210,232,240,.66); white-space:nowrap;
   }
-</style>
-</head>
+</style></head>
 <body>
 <div class="banner">
-  <svg class="swoosh" viewBox="0 0 1200 380" fill="none" aria-hidden="true">
+  <svg class="net" viewBox="0 0 1200 380" fill="none" aria-hidden="true">
     <defs>
-      <linearGradient id="arc" x1="0" y1="0" x2="1200" y2="380" gradientUnits="userSpaceOnUse">
-        <stop stop-color="#39ff14" stop-opacity="0"/>
-        <stop offset=".35" stop-color="#39ff14" stop-opacity=".42"/>
-        <stop offset=".7" stop-color="#e8ffe0" stop-opacity=".24"/>
-        <stop offset="1" stop-color="#39ff14" stop-opacity="0"/>
+      <linearGradient id="line" x1="0" y1="0" x2="1200" y2="380" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#00C8FF" stop-opacity="0"/>
+        <stop offset=".35" stop-color="#00C8FF" stop-opacity=".35"/>
+        <stop offset=".7" stop-color="#39FF14" stop-opacity=".20"/>
+        <stop offset="1" stop-color="#39FF14" stop-opacity="0"/>
       </linearGradient>
     </defs>
-    <path d="M-20 240C220 80 480 60 760 140C940 190 1080 170 1220 90" stroke="url(#arc)" stroke-width="2" stroke-linecap="round"/>
-    <path d="M-20 300C260 180 520 190 820 240C1000 270 1120 250 1220 200" stroke="#39ff14" stroke-opacity=".10" stroke-width="1" stroke-linecap="round"/>
-    <path d="M940 54L945 70L961 75L945 80L940 96L935 80L919 75L935 70Z" fill="#39ff14" opacity=".75"/>
-    <path d="M1040 290L1043 299L1052 302L1043 305L1040 314L1037 305L1028 302L1037 299Z" fill="#f4fff0" opacity=".55"/>
-    <circle cx="1090" cy="120" r="2" fill="#39ff14" opacity=".5"/>
-    <circle cx="1128" cy="250" r="1.6" fill="#f4fff0" opacity=".4"/>
-    <circle cx="180" cy="320" r="1.6" fill="#39ff14" opacity=".4"/>
+    <path d="M-20 250C220 90 500 70 760 145C940 195 1080 170 1220 95" stroke="url(#line)" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M-20 310C260 190 540 200 820 245C1000 272 1120 250 1220 205" stroke="#00C8FF" stroke-opacity=".10" stroke-width="1" stroke-linecap="round"/>
+    <!-- network nodes decoration -->
+    <g stroke="#00C8FF" stroke-opacity=".18" stroke-width="1">
+      <line x1="860" y1="70" x2="940" y2="40"/><line x1="940" y1="40" x2="1020" y2="78"/><line x1="1020" y1="78" x2="980" y2="140"/><line x1="980" y1="140" x2="900" y2="120"/><line x1="900" y1="120" x2="860" y2="70"/>
+      <line x1="900" y1="120" x2="940" y2="40"/><line x1="980" y1="140" x2="1020" y2="78"/>
+    </g>
+    <g fill="#06131a" stroke="#8CF4FF" stroke-width="1.5">
+      <circle cx="860" cy="70" r="4"/><circle cx="940" cy="40" r="4"/><circle cx="1020" cy="78" r="4"/><circle cx="980" cy="140" r="4"/><circle cx="900" cy="120" r="4"/>
+    </g>
+    <circle cx="940" cy="40" r="2.5" fill="#39FF14"/>
+    <circle cx="980" cy="140" r="2.5" fill="#00C8FF"/>
   </svg>
-
   <div class="panel">
     <div class="top">
       <div class="who">
-        <h1>synt<span class="num">2x</span></h1>
-        <div class="tagline">
-          <svg viewBox="0 0 72 72" aria-hidden="true">
-            <path d="M36 4L40.2 28.8L65 36L40.2 43.2L36 68L31.8 43.2L7 36L31.8 28.8Z" fill="#39ff14"/>
-          </svg>
-          Small tools, visible results.
-        </div>
+        <div class="eyebrow"><span class="dot"></span>neural networks & operating systems</div>
+        <h1>synt<span class="x">2x</span></h1>
+        <div class="tagline">Specialist in neural networks and operating systems. Small tools, visible results.</div>
       </div>
-      <div class="glyph"><span class="b1">{</span><span class="b2">}</span></div>
+      <div class="mark">
+        <svg viewBox="0 0 180 180" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="w" x1="40" y1="30" x2="140" y2="150" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#8CF4FF"/><stop offset=".5" stop-color="#00C8FF"/><stop offset="1" stop-color="#39FF14"/>
+            </linearGradient>
+            <linearGradient id="w2" x1="140" y1="30" x2="40" y2="150" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#39FF14"/><stop offset=".5" stop-color="#00C8FF"/><stop offset="1" stop-color="#8CF4FF"/>
+            </linearGradient>
+            <filter id="g" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <g stroke="url(#w)" stroke-width="2" stroke-linecap="round" filter="url(#g)">
+            <path d="M82 38 C64 38 60 48 60 60 L60 78 C60 90 54 94 44 98 C54 102 60 106 60 118 L60 136 C60 148 64 158 82 158"/>
+            <line x1="60" y1="60" x2="44" y2="98"/><line x1="60" y1="78" x2="72" y2="70"/><line x1="60" y1="118" x2="72" y2="126"/><line x1="60" y1="136" x2="44" y2="98"/>
+            <line x1="72" y1="70" x2="44" y2="98"/><line x1="72" y1="126" x2="44" y2="98"/><line x1="72" y1="70" x2="82" y2="38"/><line x1="72" y1="126" x2="82" y2="158"/>
+          </g>
+          <g stroke="url(#w2)" stroke-width="2" stroke-linecap="round" filter="url(#g)">
+            <path d="M98 38 C116 38 120 48 120 60 L120 78 C120 90 126 94 136 98 C126 102 120 106 120 118 L120 136 C120 148 116 158 98 158"/>
+            <line x1="120" y1="60" x2="136" y2="98"/><line x1="120" y1="78" x2="108" y2="70"/><line x1="120" y1="118" x2="108" y2="126"/><line x1="120" y1="136" x2="136" y2="98"/>
+            <line x1="108" y1="70" x2="136" y2="98"/><line x1="108" y1="126" x2="136" y2="98"/><line x1="108" y1="70" x2="98" y2="38"/><line x1="108" y1="126" x2="98" y2="158"/>
+          </g>
+          <circle cx="90" cy="98" r="8" fill="#061018" stroke="#39FF14" stroke-width="1.8"/>
+          <circle cx="90" cy="98" r="3" fill="#39FF14"/>
+          <g fill="#06131a" stroke="#8CF4FF" stroke-width="1.5">
+            <circle cx="82" cy="38" r="4.5"/><circle cx="60" cy="60" r="4.5"/><circle cx="60" cy="78" r="4.5"/><circle cx="44" cy="98" r="5.5"/><circle cx="60" cy="118" r="4.5"/><circle cx="60" cy="136" r="4.5"/><circle cx="82" cy="158" r="4.5"/>
+          </g>
+          <g fill="#06131a" stroke="#7DFF66" stroke-width="1.5">
+            <circle cx="98" cy="38" r="4.5"/><circle cx="120" cy="60" r="4.5"/><circle cx="120" cy="78" r="4.5"/><circle cx="136" cy="98" r="5.5"/><circle cx="120" cy="118" r="4.5"/><circle cx="120" cy="136" r="4.5"/><circle cx="98" cy="158" r="4.5"/>
+          </g>
+          <circle cx="72" cy="70" r="3" fill="#00C8FF"/><circle cx="72" cy="126" r="3" fill="#00C8FF"/>
+          <circle cx="108" cy="70" r="3" fill="#39FF14"/><circle cx="108" cy="126" r="3" fill="#39FF14"/>
+        </svg>
+      </div>
     </div>
-
     <div class="bottom">
       <div class="chips">
-        <span class="chip"><i style="background:#39ff14;box-shadow:0 0 7px rgba(57,255,20,.7)"></i>Rust</span>
-        <span class="chip"><i style="background:#C8FF78;box-shadow:0 0 7px rgba(200,255,120,.6)"></i>Python</span>
-        <span class="chip"><i style="background:#8CFFB8;box-shadow:0 0 7px rgba(140,255,184,.6)"></i>Swift</span>
-        <span class="chip"><i style="background:#E8FFE0;box-shadow:0 0 7px rgba(232,255,224,.55)"></i>TypeScript</span>
-        <span class="chip"><i style="background:#B8E89E"></i>HTML</span>
-        <span class="chip"><i style="background:#7FD88A"></i>CSS</span>
-        <span class="chip"><i style="background:#5BFF2E"></i>Shell</span>
-        <span class="chip"><i style="background:#9CB49C"></i>C</span>
+        <span class="chip"><i style="background:#00C8FF;box-shadow:0 0 7px rgba(0,200,255,.7)"></i>Neural Networks</span>
+        <span class="chip"><i style="background:#39FF14;box-shadow:0 0 7px rgba(57,255,20,.7)"></i>Operating Systems</span>
+        <span class="chip"><i style="background:#8CF4FF;box-shadow:0 0 7px rgba(140,244,255,.55)"></i>Rust</span>
+        <span class="chip"><i style="background:#A7FF8A;box-shadow:0 0 7px rgba(167,255,138,.5)"></i>Python</span>
+        <span class="chip"><i style="background:#7DD3FC;box-shadow:0 0 7px rgba(125,211,252,.5)"></i>Swift</span>
       </div>
       <div class="handle">github.com/synt2x</div>
     </div>
   </div>
 </div>
-</body>
-</html>
+</body></html>
