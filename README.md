@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/banner.png?v=6" alt="synt2x ? neural networks and operating systems" width="100%" />
+  <img src="assets/banner.png?v=7" alt="synt2x ? neural networks and operating systems" width="100%" />
 </div>
 
 <p align="center">

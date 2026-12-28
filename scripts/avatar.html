@@ -1,137 +1,152 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><title>synt2x avatar ? neural os</title>
+<html><head><meta charset="utf-8">
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { width: 640px; height: 640px; overflow: hidden; }
-  body {
-    position: relative;
-    font-family: Inter, 'Segoe UI', system-ui, sans-serif;
-    background:
-      radial-gradient(58% 78% at 12% 14%, rgba(0, 229, 255, .28) 0%, rgba(0, 140, 255, .10) 42%, transparent 72%),
-      radial-gradient(44% 60% at 88% 82%, rgba(57, 255, 20, .18) 0%, transparent 70%),
-      radial-gradient(50% 70% at 76% 18%, rgba(120, 80, 255, .16) 0%, transparent 72%),
-      linear-gradient(135deg, #05080d 0%, #081018 40%, #060a10 70%, #040608 100%);
-  }
-  body::before {
-    content:'';
-    position:absolute; inset:0;
-    background-image:
-      linear-gradient(rgba(0,229,255,.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0,229,255,.05) 1px, transparent 1px);
-    background-size: 40px 40px;
-    opacity:.45;
-  }
-  .glow {
-    position:absolute; border-radius:50%; filter: blur(2px);
-  }
-  .wrap {
-    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
-  }
-  svg { width:640px; height:640px; position:absolute; inset:0; }
-  .wordmark {
-    position:absolute; left:0; right:0; bottom:78px; text-align:center;
-    font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
-    font-size:34px; font-weight:700; letter-spacing:2px; color:#eaf6ff;
-  }
-  .wordmark .x { color:#39ff14; }
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:1280px;overflow:hidden}
+body{
+  position:relative;
+  font-family:Inter,'Segoe UI',system-ui,sans-serif;
+  background:
+    radial-gradient(900px 900px at 18% 16%, rgba(0,220,255,.30) 0%, rgba(0,120,255,.10) 38%, transparent 70%),
+    radial-gradient(700px 700px at 84% 78%, rgba(124,255,94,.22) 0%, transparent 68%),
+    radial-gradient(500px 500px at 72% 18%, rgba(120,110,255,.16) 0%, transparent 70%),
+    linear-gradient(145deg,#04070c 0%,#07111a 35%,#060d14 65%,#030508 100%);
+}
+body::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(0,210,255,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,210,255,.055) 1px, transparent 1px);
+  background-size:48px 48px;
+}
+.noise{position:absolute;inset:0;opacity:.10;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:180px 180px;
+}
+.frame{position:absolute;inset:64px;border:1px solid rgba(0,210,255,.16);border-radius:44px;}
+.frame::before{content:'';position:absolute;inset:18px;border:1px solid rgba(124,255,94,.10);border-radius:30px;}
+.corner{position:absolute;width:54px;height:54px;border-color:rgba(0,220,255,.65);border-style:solid;filter:drop-shadow(0 0 8px rgba(0,220,255,.35));}
+.c1{left:64px;top:64px;border-width:2px 0 0 2px;border-radius:18px 0 0 0}
+.c2{right:64px;top:64px;border-width:2px 2px 0 0;border-radius:0 18px 0 0}
+.c3{left:64px;bottom:64px;border-width:0 0 2px 2px;border-radius:0 0 0 18px}
+.c4{right:64px;bottom:64px;border-width:0 2px 2px 0;border-radius:0 0 18px 0}
+svg{position:absolute;inset:0;width:1280px;height:1280px}
+.label{
+  position:absolute;left:0;right:0;bottom:150px;text-align:center;
+  font-family:'JetBrains Mono','Cascadia Code',Consolas,monospace;
+  font-size:72px;font-weight:800;letter-spacing:3px;color:#ecf7ff;
+  text-shadow:0 4px 30px rgba(0,0,0,.6);
+}
+.label .a{color:#00dcff}.label .b{color:#7cff5e}
+.sub{
+  position:absolute;left:0;right:0;bottom:108px;text-align:center;
+  font-family:Inter,'Segoe UI',system-ui,sans-serif;
+  font-size:22px;font-weight:600;letter-spacing:8px;text-transform:uppercase;
+  color:rgba(190,230,240,.62);
+}
 </style></head>
 <body>
-  <svg viewBox="0 0 640 640" fill="none" aria-hidden="true">
-    <defs>
-      <linearGradient id="wire" x1="160" y1="160" x2="480" y2="480" gradientUnits="userSpaceOnUse">
-        <stop stop-color="#8CF4FF"/>
-        <stop offset=".5" stop-color="#00C8FF"/>
-        <stop offset="1" stop-color="#39FF14"/>
-      </linearGradient>
-      <linearGradient id="wire2" x1="480" y1="160" x2="160" y2="480" gradientUnits="userSpaceOnUse">
-        <stop stop-color="#39FF14"/>
-        <stop offset=".5" stop-color="#00C8FF"/>
-        <stop offset="1" stop-color="#8CF4FF"/>
-      </linearGradient>
-      <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
-        <feGaussianBlur stdDeviation="4" result="blur"/>
-        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-      </filter>
-      <filter id="glow2" x="-40%" y="-40%" width="180%" height="180%">
-        <feGaussianBlur stdDeviation="8" result="blur"/>
-        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-      </filter>
-    </defs>
+<div class="noise"></div>
+<div class="frame"></div>
+<div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+<svg viewBox="0 0 1280 1280" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="w1" x1="320" y1="280" x2="960" y2="980" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8CF4FF"/><stop offset=".45" stop-color="#00C8FF"/><stop offset="1" stop-color="#7CFF5E"/>
+    </linearGradient>
+    <linearGradient id="w2" x1="960" y1="280" x2="320" y2="980" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7CFF5E"/><stop offset=".45" stop-color="#00C8FF"/><stop offset="1" stop-color="#8CF4FF"/>
+    </linearGradient>
+    <filter id="g1" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="g2" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="14" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <radialGradient id="coreg" cx="0" cy="0" r="1" gradientTransform="translate(640 590) scale(70)"><stop stop-color="#7CFF5E"/><stop offset="1" stop-color="#7CFF5E" stop-opacity="0"/></radialGradient>
+  </defs>
 
-    <!-- outer subtle ring -->
-    <circle cx="320" cy="300" r="228" stroke="#00C8FF" stroke-opacity=".10" stroke-width="1.5"/>
-    <circle cx="320" cy="300" r="228" stroke="url(#wire)" stroke-opacity=".18" stroke-width="1.5" stroke-dasharray="8 18"/>
+  <!-- background network mesh -->
+  <g stroke="#00C8FF" stroke-opacity=".10" stroke-width="1">
+    <line x1="140" y1="240" x2="320" y2="180"/><line x1="320" y1="180" x2="500" y2="260"/><line x1="500" y1="260" x2="420" y2="420"/>
+    <line x1="420" y1="420" x2="220" y2="460"/><line x1="220" y1="460" x2="140" y2="240"/><line x1="220" y1="460" x2="320" y2="180"/>
+    <line x1="780" y1="260" x2="960" y2="180"/><line x1="960" y1="180" x2="1140" y2="240"/><line x1="1140" y1="240" x2="1060" y2="460"/>
+    <line x1="1060" y1="460" x2="860" y2="420"/><line x1="860" y1="420" x2="780" y2="260"/><line x1="860" y1="420" x2="960" y2="180"/>
+    <line x1="220" y1="820" x2="360" y2="920"/><line x1="360" y1="920" x2="280" y2="1060"/><line x1="280" y1="1060" x2="140" y2="960"/>
+    <line x1="140" y1="960" x2="220" y2="820"/><line x1="920" y1="820" x2="1060" y2="920"/><line x1="1060" y1="920" x2="1140" y2="1060"/>
+    <line x1="1140" y1="1060" x2="1000" y2="1100"/><line x1="1000" y1="1100" x2="920" y2="960"/><line x1="920" y1="960" x2="1060" y2="920"/>
+  </g>
+  <g fill="#07131a" stroke="#00C8FF" stroke-opacity=".28" stroke-width="1.2">
+    <circle cx="140" cy="240" r="6"/><circle cx="320" cy="180" r="6"/><circle cx="500" cy="260" r="6"/><circle cx="420" cy="420" r="6"/><circle cx="220" cy="460" r="6"/>
+    <circle cx="780" cy="260" r="6"/><circle cx="960" cy="180" r="6"/><circle cx="1140" cy="240" r="6"/><circle cx="1060" cy="460" r="6"/><circle cx="860" cy="420" r="6"/>
+    <circle cx="220" cy="820" r="5"/><circle cx="360" cy="920" r="5"/><circle cx="280" cy="1060" r="5"/><circle cx="140" cy="960" r="5"/>
+    <circle cx="920" cy="820" r="5"/><circle cx="1060" cy="920" r="5"/><circle cx="1140" cy="1060" r="5"/><circle cx="1000" cy="1100" r="5"/><circle cx="920" cy="960" r="5"/>
+  </g>
 
-    <!-- neural connections left brace -->
-    <g stroke="url(#wire)" stroke-width="2.2" stroke-linecap="round" opacity=".85" filter="url(#glow)">
-      <!-- { shape as node graph -->
-      <path d="M292 150 C246 150 236 176 236 206 L236 252 C236 282 220 292 196 300 C220 308 236 318 236 348 L236 394 C236 424 246 450 292 450"/>
-      <!-- inner connections -->
-      <line x1="236" y1="206" x2="196" y2="300"/>
-      <line x1="236" y1="252" x2="268" y2="228"/>
-      <line x1="236" y1="348" x2="268" y2="372"/>
-      <line x1="236" y1="394" x2="196" y2="300"/>
-      <line x1="268" y1="228" x2="196" y2="300"/>
-      <line x1="268" y1="372" x2="196" y2="300"/>
-      <line x1="268" y1="228" x2="292" y2="150"/>
-      <line x1="268" y1="372" x2="292" y2="450"/>
+  <!-- core glow -->
+  <circle cx="640" cy="590" r="140" fill="url(#coreg)" opacity=".55"/>
+  <circle cx="640" cy="590" r="260" stroke="#00C8FF" stroke-opacity=".08" stroke-width="1.5"/>
+  <circle cx="640" cy="590" r="260" stroke="url(#w1)" stroke-opacity=".16" stroke-width="1.5" stroke-dasharray="10 22"/>
+
+  <!-- left brace neural -->
+  <g filter="url(#g1)">
+    <path d="M585 320 C500 320 482 368 482 420 L482 500 C482 556 452 574 408 590 C452 606 482 624 482 680 L482 760 C482 812 500 860 585 860" stroke="url(#w1)" stroke-width="5.5" stroke-linecap="round"/>
+    <g stroke="url(#w1)" stroke-width="2.5" stroke-linecap="round" opacity=".9">
+      <line x1="482" y1="420" x2="408" y2="590"/><line x1="482" y1="500" x2="540" y2="470"/>
+      <line x1="482" y1="680" x2="540" y2="710"/><line x1="482" y1="760" x2="408" y2="590"/>
+      <line x1="540" y1="470" x2="408" y2="590"/><line x1="540" y1="710" x2="408" y2="590"/>
+      <line x1="540" y1="470" x2="585" y2="320"/><line x1="540" y1="710" x2="585" y2="860"/>
+      <line x1="540" y1="470" x2="482" y2="420"/><line x1="540" y1="710" x2="482" y2="760"/>
     </g>
-
-    <!-- neural connections right brace -->
-    <g stroke="url(#wire2)" stroke-width="2.2" stroke-linecap="round" opacity=".85" filter="url(#glow)">
-      <path d="M348 150 C394 150 404 176 404 206 L404 252 C404 282 420 292 444 300 C420 308 404 318 404 348 L404 394 C404 424 394 450 348 450"/>
-      <line x1="404" y1="206" x2="444" y2="300"/>
-      <line x1="404" y1="252" x2="372" y2="228"/>
-      <line x1="404" y1="348" x2="372" y2="372"/>
-      <line x1="404" y1="394" x2="444" y2="300"/>
-      <line x1="372" y1="228" x2="444" y2="300"/>
-      <line x1="372" y1="372" x2="444" y2="300"/>
-      <line x1="372" y1="228" x2="348" y2="150"/>
-      <line x1="372" y1="372" x2="348" y2="450"/>
+  </g>
+  <!-- right brace neural -->
+  <g filter="url(#g1)">
+    <path d="M695 320 C780 320 798 368 798 420 L798 500 C798 556 828 574 872 590 C828 606 798 624 798 680 L798 760 C798 812 780 860 695 860" stroke="url(#w2)" stroke-width="5.5" stroke-linecap="round"/>
+    <g stroke="url(#w2)" stroke-width="2.5" stroke-linecap="round" opacity=".9">
+      <line x1="798" y1="420" x2="872" y2="590"/><line x1="798" y1="500" x2="740" y2="470"/>
+      <line x1="798" y1="680" x2="740" y2="710"/><line x1="798" y1="760" x2="872" y2="590"/>
+      <line x1="740" y1="470" x2="872" y2="590"/><line x1="740" y1="710" x2="872" y2="590"/>
+      <line x1="740" y1="470" x2="695" y2="320"/><line x1="740" y1="710" x2="695" y2="860"/>
+      <line x1="740" y1="470" x2="798" y2="420"/><line x1="740" y1="710" x2="798" y2="760"/>
     </g>
+  </g>
 
-    <!-- center core -->
-    <g filter="url(#glow2)">
-      <circle cx="320" cy="300" r="18" fill="#061018" stroke="#39FF14" stroke-width="2.2"/>
-      <circle cx="320" cy="300" r="6" fill="#39FF14"/>
-    </g>
-    <!-- crosshair lines -->
-    <line x1="196" y1="300" x2="302" y2="300" stroke="#00C8FF" stroke-opacity=".35" stroke-width="1.2" stroke-dasharray="4 6"/>
-    <line x1="338" y1="300" x2="444" y2="300" stroke="#39FF14" stroke-opacity=".35" stroke-width="1.2" stroke-dasharray="4 6"/>
+  <!-- center bus -->
+  <line x1="430" y1="590" x2="608" y2="590" stroke="#00C8FF" stroke-opacity=".35" stroke-width="2" stroke-dasharray="8 10"/>
+  <line x1="672" y1="590" x2="850" y2="590" stroke="#7CFF5E" stroke-opacity=".35" stroke-width="2" stroke-dasharray="8 10"/>
 
-    <!-- nodes left -->
-    <g fill="#06131a" stroke="#8CF4FF" stroke-width="2" filter="url(#glow)">
-      <circle cx="292" cy="150" r="8"/>
-      <circle cx="236" cy="206" r="8"/>
-      <circle cx="236" cy="252" r="8"/>
-      <circle cx="196" cy="300" r="10"/>
-      <circle cx="236" cy="348" r="8"/>
-      <circle cx="236" cy="394" r="8"/>
-      <circle cx="292" cy="450" r="8"/>
-      <circle cx="268" cy="228" r="5.5" fill="#00C8FF" stroke="none"/>
-      <circle cx="268" cy="372" r="5.5" fill="#00C8FF" stroke="none"/>
-    </g>
-    <!-- nodes right -->
-    <g fill="#06131a" stroke="#7DFF66" stroke-width="2" filter="url(#glow)">
-      <circle cx="348" cy="150" r="8"/>
-      <circle cx="404" cy="206" r="8"/>
-      <circle cx="404" cy="252" r="8"/>
-      <circle cx="444" cy="300" r="10"/>
-      <circle cx="404" cy="348" r="8"/>
-      <circle cx="404" cy="394" r="8"/>
-      <circle cx="348" cy="450" r="8"/>
-      <circle cx="372" cy="228" r="5.5" fill="#39FF14" stroke="none"/>
-      <circle cx="372" cy="372" r="5.5" fill="#39FF14" stroke="none"/>
-    </g>
+  <!-- core -->
+  <g filter="url(#g2)">
+    <circle cx="640" cy="590" r="34" fill="#061118" stroke="#7CFF5E" stroke-width="2.5"/>
+    <circle cx="640" cy="590" r="12" fill="#7CFF5E"/>
+  </g>
+  <circle cx="640" cy="590" r="52" stroke="#00C8FF" stroke-opacity=".25" stroke-width="1"/>
 
-    <!-- corner micro marks (OS feel) -->
-    <g stroke="#00C8FF" stroke-opacity=".35" stroke-width="1.5" stroke-linecap="round">
-      <path d="M78 110h22M78 110v22"/>
-      <path d="M562 110h-22M562 110v22"/>
-      <path d="M78 490h22M78 490v-22"/>
-      <path d="M562 490h-22M562 490v-22"/>
-    </g>
-  </svg>
+  <!-- nodes left -->
+  <g filter="url(#g1)">
+    <circle cx="585" cy="320" r="16" fill="#07131a" stroke="#8CF4FF" stroke-width="3"/>
+    <circle cx="482" cy="420" r="16" fill="#07131a" stroke="#8CF4FF" stroke-width="3"/>
+    <circle cx="482" cy="500" r="16" fill="#07131a" stroke="#8CF4FF" stroke-width="3"/>
+    <circle cx="408" cy="590" r="20" fill="#07131a" stroke="#00C8FF" stroke-width="3"/>
+    <circle cx="482" cy="680" r="16" fill="#07131a" stroke="#8CF4FF" stroke-width="3"/>
+    <circle cx="482" cy="760" r="16" fill="#07131a" stroke="#8CF4FF" stroke-width="3"/>
+    <circle cx="585" cy="860" r="16" fill="#07131a" stroke="#8CF4FF" stroke-width="3"/>
+    <circle cx="540" cy="470" r="10" fill="#00C8FF"/>
+    <circle cx="540" cy="710" r="10" fill="#00C8FF"/>
+  </g>
+  <!-- nodes right -->
+  <g filter="url(#g1)">
+    <circle cx="695" cy="320" r="16" fill="#07131a" stroke="#7CFF5E" stroke-width="3"/>
+    <circle cx="798" cy="420" r="16" fill="#07131a" stroke="#7CFF5E" stroke-width="3"/>
+    <circle cx="798" cy="500" r="16" fill="#07131a" stroke="#7CFF5E" stroke-width="3"/>
+    <circle cx="872" cy="590" r="20" fill="#07131a" stroke="#7CFF5E" stroke-width="3"/>
+    <circle cx="798" cy="680" r="16" fill="#07131a" stroke="#7CFF5E" stroke-width="3"/>
+    <circle cx="798" cy="760" r="16" fill="#07131a" stroke="#7CFF5E" stroke-width="3"/>
+    <circle cx="695" cy="860" r="16" fill="#07131a" stroke="#7CFF5E" stroke-width="3"/>
+    <circle cx="740" cy="470" r="10" fill="#7CFF5E"/>
+    <circle cx="740" cy="710" r="10" fill="#7CFF5E"/>
+  </g>
 
-  <div class="wordmark">synt<span class="x">2x</span></div>
+  <!-- labels -->
+  <text x="130" y="1110" font-family="JetBrains Mono, Consolas, monospace" font-size="18" fill="#00C8FF" opacity=".28">NEURAL/OS</text>
+  <text x="1035" y="190" font-family="JetBrains Mono, Consolas, monospace" font-size="18" fill="#7CFF5E" opacity=".28">SYS/01</text>
+</svg>
+<div class="label"><span class="a">synt</span><span class="b">2x</span></div>
+<div class="sub">Neural networks ? Operating systems</div>
 </body></html>
