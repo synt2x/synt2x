@@ -1,88 +1,52 @@
 <!doctype html><html><head><meta charset="utf-8"><style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1280px;height:1280px;overflow:hidden}
-body{position:relative;background:#0a0712;font-family:Inter,'Segoe UI',system-ui,sans-serif;overflow:hidden}
-.bg{position:absolute;inset:0;
-background:
- radial-gradient(900px 900px at 20% 20%, rgba(168,85,247,.42) 0%, rgba(99,40,180,.18) 35%, transparent 68%),
- radial-gradient(800px 800px at 82% 78%, rgba(59,130,246,.28) 0%, transparent 65%),
- radial-gradient(500px 500px at 78% 20%, rgba(236,72,153,.16) 0%, transparent 65%),
- linear-gradient(145deg,#0b0816 0%,#120d22 35%,#0a0b1a 65%,#07060f 100%);}
-.grid{position:absolute;inset:0;opacity:.35;
-background-image:
- linear-gradient(rgba(168,85,247,.08) 1px, transparent 1px),
- linear-gradient(90deg, rgba(168,85,247,.08) 1px, transparent 1px);
-background-size:56px 56px;}
-.noise{position:absolute;inset:0;opacity:.12;mix-blend-mode:overlay;
-background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");background-size:220px 220px;}
-.ring{position:absolute;border-radius:50%;border:1px solid rgba(168,85,247,.18)}
-.r1{width:980px;height:980px;left:150px;top:150px}
-.r2{width:720px;height:720px;left:280px;top:280px;border-color:rgba(59,130,246,.14)}
-.r3{width:1120px;height:1120px;left:80px;top:80px;border-color:rgba(168,85,247,.08)}
-svg{position:absolute;inset:0;width:1280px;height:1280px}
-.name{position:absolute;left:0;right:0;bottom:150px;text-align:center;font-size:78px;font-weight:800;letter-spacing:2px;color:#f3efff;text-shadow:0 6px 40px rgba(0,0,0,.6)}
-.name span{background:linear-gradient(135deg,#d8b4fe 0%,#a855f7 40%,#60a5fa 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{position:absolute;left:0;right:0;bottom:104px;text-align:center;font-size:22px;font-weight:700;letter-spacing:10px;text-transform:uppercase;color:rgba(210,200,240,.6)}
+body{
+  width:1280px;height:1280px;position:relative;overflow:hidden;
+  background:#0b0f14;
+  font-family:Inter,'Segoe UI',system-ui,sans-serif;
+}
+.bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(900px 700px at 30% 25%, rgba(88,166,255,.16) 0%, transparent 65%),
+    radial-gradient(700px 700px at 75% 80%, rgba(88,166,255,.08) 0%, transparent 70%),
+    linear-gradient(180deg,#0d1117 0%, #0b0f14 100%);
+}
+.noise{position:absolute;inset:0;opacity:.13;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:300px 300px;
+}
+.center{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.mark{
+  font-family:'JetBrains Mono','Cascadia Code',Consolas,monospace;
+  font-size:220px;font-weight:700;line-height:1;letter-spacing:-8px;
+  color:#e6edf3;
+}
+.mark .cursor{color:#58a6ff;}
+.name{
+  margin-top:44px;
+  font-family:'JetBrains Mono','Cascadia Code',Consolas,monospace;
+  font-size:64px;font-weight:600;letter-spacing:2px;color:#e6edf3;
+}
+.name .two{color:#58a6ff;}
+.sub{
+  margin-top:28px;
+  font-size:24px;font-weight:500;letter-spacing:7px;text-transform:uppercase;
+  color:rgba(230,237,243,.45);
+}
+.line{
+  margin-top:56px;width:120px;height:3px;border-radius:3px;background:#58a6ff;opacity:.7;
+}
 </style></head><body>
-<div class="bg"></div><div class="grid"></div><div class="noise"></div>
-<div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
-<svg viewBox="0 0 1280 1280" fill="none" xmlns="http://www.w3.org/2000/svg">
-<defs>
-  <linearGradient id="p" x1="300" y1="260" x2="980" y2="940" gradientUnits="userSpaceOnUse">
-    <stop stop-color="#e9d5ff"/><stop offset=".45" stop-color="#a855f7"/><stop offset="1" stop-color="#3b82f6"/>
-  </linearGradient>
-  <linearGradient id="p2" x1="980" y1="260" x2="300" y2="940" gradientUnits="userSpaceOnUse">
-    <stop stop-color="#60a5fa"/><stop offset=".5" stop-color="#a855f7"/><stop offset="1" stop-color="#e9d5ff"/>
-  </linearGradient>
-  <filter id="gl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-  <filter id="gl2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-</defs>
-<!-- neural links -->
-<g stroke="url(#p)" stroke-width="2.2" opacity=".55">
-  <line x1="640" y1="560" x2="420" y2="380"/><line x1="640" y1="560" x2="640" y2="320"/><line x1="640" y1="560" x2="860" y2="380"/>
-  <line x1="640" y1="560" x2="360" y2="560"/><line x1="640" y1="560" x2="920" y2="560"/>
-  <line x1="640" y1="560" x2="420" y2="760"/><line x1="640" y1="560" x2="640" y2="820"/><line x1="640" y1="560" x2="860" y2="760"/>
-  <line x1="420" y1="380" x2="640" y2="320"/><line x1="640" y1="320" x2="860" y2="380"/><line x1="860" y1="380" x2="920" y2="560"/>
-  <line x1="920" y1="560" x2="860" y2="760"/><line x1="860" y1="760" x2="640" y2="820"/><line x1="640" y1="820" x2="420" y2="760"/>
-  <line x1="420" y1="760" x2="360" y2="560"/><line x1="360" y1="560" x2="420" y2="380"/>
-  <!-- outer links -->
-  <line x1="420" y1="380" x2="260" y2="300"/><line x1="640" y1="320" x2="640" y2="180"/><line x1="860" y1="380" x2="1020" y2="300"/>
-  <line x1="920" y1="560" x2="1080" y2="560"/><line x1="860" y1="760" x2="1020" y2="860"/><line x1="640" y1="820" x2="640" y2="960"/>
-  <line x1="420" y1="760" x2="260" y2="860"/><line x1="360" y1="560" x2="200" y2="560"/>
-</g>
-<!-- outer nodes -->
-<g fill="#140f24" stroke="#a855f7" stroke-width="2.5" filter="url(#gl)">
-  <circle cx="260" cy="300" r="14"/><circle cx="640" cy="180" r="14"/><circle cx="1020" cy="300" r="14"/>
-  <circle cx="1080" cy="560" r="14"/><circle cx="1020" cy="860" r="14"/><circle cx="640" cy="960" r="14"/>
-  <circle cx="260" cy="860" r="14"/><circle cx="200" cy="560" r="14"/>
-</g>
-<!-- mid nodes -->
-<g fill="#140f24" stroke="#c084fc" stroke-width="3" filter="url(#gl)">
-  <circle cx="420" cy="380" r="22"/><circle cx="640" cy="320" r="22"/><circle cx="860" cy="380" r="22"/>
-  <circle cx="920" cy="560" r="22"/><circle cx="860" cy="760" r="22"/><circle cx="640" cy="820" r="22"/>
-  <circle cx="420" cy="760" r="22"/><circle cx="360" cy="560" r="22"/>
-</g>
-<!-- core chip -->
-<g filter="url(#gl2)">
-  <rect x="540" y="460" width="200" height="200" rx="36" fill="#120d22" stroke="url(#p)" stroke-width="3"/>
-  <rect x="575" y="495" width="130" height="130" rx="22" fill="#0c0918" stroke="#a855f7" stroke-opacity=".5" stroke-width="1.5"/>
-  <!-- chip pins -->
-  <g stroke="#a855f7" stroke-width="3" stroke-linecap="round">
-    <line x1="590" y1="460" x2="590" y2="430"/><line x1="640" y1="460" x2="640" y2="430"/><line x1="690" y1="460" x2="690" y2="430"/>
-    <line x1="590" y1="660" x2="590" y2="690"/><line x1="640" y1="660" x2="640" y2="690"/><line x1="690" y1="660" x2="690" y2="690"/>
-    <line x1="540" y1="510" x2="510" y2="510"/><line x1="540" y1="560" x2="510" y2="560"/><line x1="540" y1="610" x2="510" y2="610"/>
-    <line x1="740" y1="510" x2="770" y2="510"/><line x1="740" y1="560" x2="770" y2="560"/><line x1="740" y1="610" x2="770" y2="610"/>
-  </g>
-  <!-- terminal symbol inside chip -->
-  <path d="M610 540 L638 560 L610 580" stroke="#e9d5ff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M648 580H682" stroke="#60a5fa" stroke-width="6" stroke-linecap="round"/>
-</g>
-<!-- small sparkles -->
-<g fill="#e9d5ff">
-  <circle cx="320" cy="180" r="3" opacity=".7"/><circle cx="960" cy="180" r="3" opacity=".6"/><circle cx="180" cy="700" r="2.5" opacity=".5"/><circle cx="1100" cy="700" r="2.5" opacity=".5"/>
-  <circle cx="640" cy="1080" r="3" opacity=".5"/>
-</g>
-</svg>
-<div class="name">synt<span>2x</span></div>
-<div class="sub">Neural networks ? Operating systems</div>
+<div class="bg"></div>
+<div class="noise"></div>
+<div class="center">
+  <div class="mark">&gt;<span class="cursor">_</span></div>
+  <div class="name">synt<span class="two">2x</span></div>
+  <div class="sub">Neural networks ? Operating systems</div>
+  <div class="line"></div>
+</div>
 </body></html>
