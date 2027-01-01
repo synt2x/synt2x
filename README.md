@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/banner.png?v=9" alt="synt2x" width="100%" />
+  <img src="assets/banner.png?v=10" alt="synt2x" width="100%" />
 </div>
 
 <p align="center">
