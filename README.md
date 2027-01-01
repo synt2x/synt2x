@@ -12,11 +12,12 @@ I'm **Yaroslav** (`synt2x`) ? a specialist in **neural networks and operating sy
 
 - Neural networks and AI agents
 - Operating systems (RustonOS)
-- Rust, Python, Swift
+- Blood, Rust, Python, Swift
 
 ## Stack
 
 <p align="center">
+  <img src="https://img.shields.io/badge/Blood-0D1117?style=for-the-badge&logo=github&logoColor=58A6FF" alt="Blood" />
   <img src="https://img.shields.io/badge/Rust-0D1117?style=for-the-badge&logo=rust&logoColor=58A6FF" alt="Rust" />
   <img src="https://img.shields.io/badge/Python-0D1117?style=for-the-badge&logo=python&logoColor=58A6FF" alt="Python" />
   <img src="https://img.shields.io/badge/Swift-0D1117?style=for-the-badge&logo=swift&logoColor=58A6FF" alt="Swift" />
