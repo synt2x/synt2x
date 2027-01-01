@@ -8,7 +8,7 @@
 
 ## About
 
-I'm **Yaroslav** (`synt2x`) a specialist in **neural networks and operating systems**.
+I'm **Yaroslav** (`synt2x`) a "specialist" in **operating systems**.
 
 - Neural networks and AI agents
 - Operating systems (RustonOS)
